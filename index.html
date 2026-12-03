@@ -1,0 +1,2356 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Pedagogik Dasturiy Vositalar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   TOKENS — LIGHT
+════════════════════════════════════════ */
+:root {
+  --bg:          #F0F4FF;
+  --surface:     #FFFFFF;
+  --surface2:    #F5F7FF;
+  --surface3:    #EEF1FD;
+  --sidebar-bg:  #0D1B4B;
+  --sidebar-hover: #1A2D6B;
+  --sidebar-active: #2541A8;
+  --sidebar-txt: #C5CEFF;
+  --sidebar-heading: #7B8FCC;
+  --sidebar-border: rgba(255,255,255,0.08);
+  --primary:     #1A237E;
+  --primary-mid: #283593;
+  --primary-light:#3F51B5;
+  --accent:      #00695C;
+  --accent-light:#00897B;
+  --sky:         #0288D1;
+  --text:        #1A1A3E;
+  --text-muted:  #5A5A7A;
+  --text-light:  #8888A8;
+  --border:      #DDE3FF;
+  --shadow:      rgba(26,35,126,0.09);
+  --shadow-lg:   rgba(26,35,126,0.18);
+  --badge-blue:  #E8EEFF;
+  --badge-teal:  #E0F5F3;
+  --badge-sky:   #E1F3FB;
+  --sidebar-width: 280px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:          #0A0E1F;
+    --surface:     #111827;
+    --surface2:    #1A2235;
+    --surface3:    #1E2740;
+    --primary:     #5C6BC0;
+    --primary-mid: #7986CB;
+    --primary-light:#9FA8DA;
+    --accent:      #26A69A;
+    --accent-light:#4DB6AC;
+    --sky:         #29B6F6;
+    --text:        #E8ECFF;
+    --text-muted:  #9099C0;
+    --text-light:  #6069A0;
+    --border:      #2A3058;
+    --shadow:      rgba(0,0,0,0.3);
+    --shadow-lg:   rgba(0,0,0,0.5);
+    --badge-blue:  #1A2040;
+    --badge-teal:  #0D2929;
+    --badge-sky:   #0D2035;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:          #0A0E1F;
+  --surface:     #111827;
+  --surface2:    #1A2235;
+  --surface3:    #1E2740;
+  --primary:     #5C6BC0;
+  --primary-mid: #7986CB;
+  --primary-light:#9FA8DA;
+  --accent:      #26A69A;
+  --accent-light:#4DB6AC;
+  --sky:         #29B6F6;
+  --text:        #E8ECFF;
+  --text-muted:  #9099C0;
+  --text-light:  #6069A0;
+  --border:      #2A3058;
+  --shadow:      rgba(0,0,0,0.3);
+  --shadow-lg:   rgba(0,0,0,0.5);
+  --badge-blue:  #1A2040;
+  --badge-teal:  #0D2929;
+  --badge-sky:   #0D2035;
+  color-scheme: dark;
+}
+
+/* ═══════════════════════════════════════
+   RESET & BASE
+════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  display:flex;
+  overflow-x:hidden;
+  line-height:1.6;
+}
+img{max-width:100%}
+a{color:inherit;text-decoration:none}
+
+/* ═══════════════════════════════════════
+   LAYOUT: SIDEBAR + MAIN
+════════════════════════════════════════ */
+.layout{display:flex;width:100%;min-height:100vh;position:relative}
+
+/* ───── SIDEBAR ───── */
+.sidebar{
+  width:var(--sidebar-width);
+  min-width:var(--sidebar-width);
+  background:var(--sidebar-bg);
+  display:flex;
+  flex-direction:column;
+  position:fixed;
+  top:0;left:0;bottom:0;
+  z-index:100;
+  transition:transform .3s cubic-bezier(.4,0,.2,1),width .3s cubic-bezier(.4,0,.2,1);
+  overflow:hidden;
+}
+.sidebar.collapsed{
+  width:60px;
+  min-width:60px;
+}
+/* collapsed text hide */
+.sidebar.collapsed .sb-logo-text,
+.sidebar.collapsed .nav-label,
+.sidebar.collapsed .nav-section-title,
+.sidebar.collapsed .sb-footer,
+.sidebar.collapsed .nav-num{
+  opacity:0;
+  pointer-events:none;
+  white-space:nowrap;
+  overflow:hidden;
+  width:0;
+}
+.sidebar.collapsed .sb-brand{padding:0;justify-content:center}
+.sidebar.collapsed .sb-logo-icon{margin:0}
+.sidebar.collapsed .nav-link{justify-content:center;padding:10px 0}
+.sidebar.collapsed .nav-link .nav-icon{margin:0}
+
+/* logo area */
+.sb-brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:20px 18px 16px;
+  border-bottom:1px solid var(--sidebar-border);
+  min-height:72px;
+  flex-shrink:0;
+}
+.sb-logo-icon{
+  width:38px;height:38px;
+  background:linear-gradient(135deg,#3F51B5,#00695C);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  font-size:18px;
+}
+.sb-logo-text{
+  flex:1;
+  min-width:0;
+  transition:opacity .2s;
+}
+.sb-logo-text strong{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:13px;
+  font-weight:700;
+  color:#FFFFFF;
+  display:block;
+  line-height:1.3;
+}
+.sb-logo-text span{
+  font-size:11px;
+  color:var(--sidebar-heading);
+}
+
+/* toggle button */
+.sb-toggle{
+  position:absolute;
+  top:20px;right:-16px;
+  width:32px;height:32px;
+  background:var(--sidebar-bg);
+  border:2px solid var(--sidebar-border);
+  border-radius:50%;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--sidebar-txt);
+  font-size:14px;
+  transition:background .2s,transform .3s;
+  z-index:101;
+}
+.sb-toggle:hover{background:var(--sidebar-hover)}
+.sidebar.collapsed .sb-toggle{transform:rotate(180deg)}
+
+/* nav scroll area */
+.sb-nav{
+  flex:1;
+  overflow-y:auto;
+  overflow-x:hidden;
+  padding:12px 0 20px;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(255,255,255,.12) transparent;
+}
+.sb-nav::-webkit-scrollbar{width:4px}
+.sb-nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:2px}
+
+.nav-section-title{
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--sidebar-heading);
+  padding:16px 18px 6px;
+  transition:opacity .2s, width .2s;
+}
+.nav-link{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:9px 18px;
+  cursor:pointer;
+  color:var(--sidebar-txt);
+  font-size:13px;
+  font-weight:500;
+  transition:background .15s,color .15s;
+  border-left:3px solid transparent;
+  user-select:none;
+}
+.nav-link:hover{
+  background:var(--sidebar-hover);
+  color:#FFFFFF;
+}
+.nav-link.active{
+  background:var(--sidebar-active);
+  color:#FFFFFF;
+  border-left-color:#7986CB;
+}
+.nav-icon{
+  width:28px;height:28px;
+  border-radius:7px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;
+  flex-shrink:0;
+}
+.nav-num{
+  font-size:11px;
+  font-weight:700;
+  font-family:'Space Grotesk',sans-serif;
+  color:var(--sidebar-heading);
+  margin-left:auto;
+  transition:opacity .2s, width .2s;
+}
+.nav-link.active .nav-num{color:rgba(255,255,255,.6)}
+
+/* sidebar footer */
+.sb-footer{
+  border-top:1px solid var(--sidebar-border);
+  padding:14px 18px;
+  font-size:11px;
+  color:var(--sidebar-heading);
+  transition:opacity .2s, width .2s;
+  flex-shrink:0;
+}
+.sb-footer strong{display:block;color:var(--sidebar-txt);margin-bottom:2px;font-size:12px}
+
+/* ───── MAIN CONTENT ───── */
+.main{
+  flex:1;
+  margin-left:var(--sidebar-width);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  transition:margin-left .3s cubic-bezier(.4,0,.2,1);
+  min-width:0;
+}
+.main.expanded{
+  margin-left:60px;
+}
+
+/* topbar */
+.topbar{
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  padding:12px 28px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  position:sticky;top:0;z-index:50;
+  box-shadow:0 1px 4px var(--shadow);
+}
+.topbar-title{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:15px;
+  font-weight:600;
+  color:var(--text);
+  flex:1;
+  min-width:0;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.topbar-btn{
+  width:36px;height:36px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:var(--surface);
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text-muted);
+  font-size:16px;
+  transition:background .15s,color .15s;
+}
+.topbar-btn:hover{background:var(--surface2);color:var(--primary)}
+
+/* ═══════════════════════════════════════
+   CONTENT PANELS
+════════════════════════════════════════ */
+.content{flex:1;padding:32px 36px 48px;max-width:1100px;width:100%}
+.panel{display:none}
+.panel.active{display:block}
+
+/* ─── hero (kirish) ─── */
+.hero{
+  background:linear-gradient(135deg,var(--primary) 0%,var(--accent) 100%);
+  border-radius:20px;
+  padding:48px 44px;
+  color:#fff;
+  margin-bottom:32px;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';
+  position:absolute;
+  top:-40px;right:-40px;
+  width:220px;height:220px;
+  background:rgba(255,255,255,.06);
+  border-radius:50%;
+}
+.hero::after{
+  content:'';
+  position:absolute;
+  bottom:-60px;left:40%;
+  width:300px;height:300px;
+  background:rgba(255,255,255,.04);
+  border-radius:50%;
+}
+.hero-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:40px;
+  padding:5px 14px;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.03em;
+  margin-bottom:20px;
+}
+.hero h1{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(22px,3.5vw,34px);
+  font-weight:700;
+  line-height:1.25;
+  margin-bottom:14px;
+}
+.hero p{
+  font-size:15px;
+  opacity:.88;
+  max-width:580px;
+  line-height:1.65;
+  margin-bottom:28px;
+}
+.hero-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px;
+  font-size:13px;
+  opacity:.85;
+}
+.hero-meta-item{display:flex;align-items:center;gap:6px}
+
+/* stats bar */
+.stats-bar{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:14px;
+  margin-bottom:28px;
+}
+.stat-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:18px 20px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  box-shadow:0 1px 3px var(--shadow);
+}
+.stat-num{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:26px;
+  font-weight:700;
+  color:var(--primary);
+  line-height:1;
+}
+.stat-lbl{font-size:12px;color:var(--text-muted)}
+
+/* mundarija cards */
+.section-title{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:18px;
+  font-weight:700;
+  color:var(--text);
+  margin-bottom:16px;
+  padding-bottom:10px;
+  border-bottom:2px solid var(--border);
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.section-title .st-icon{
+  width:32px;height:32px;
+  background:var(--badge-blue);
+  border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;
+}
+.toc-group{margin-bottom:28px}
+.toc-group-title{
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--text-light);
+  margin-bottom:10px;
+  padding-left:4px;
+}
+.toc-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:12px;
+}
+.toc-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:16px 18px;
+  cursor:pointer;
+  transition:border-color .15s,box-shadow .15s,transform .1s;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  box-shadow:0 1px 3px var(--shadow);
+}
+.toc-card:hover{
+  border-color:var(--primary-light);
+  box-shadow:0 4px 16px var(--shadow-lg);
+  transform:translateY(-1px);
+}
+.toc-card-icon{
+  width:42px;height:42px;
+  border-radius:11px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;
+  flex-shrink:0;
+}
+.toc-card-body{flex:1;min-width:0}
+.toc-card-num{
+  font-size:11px;
+  font-weight:700;
+  font-family:'Space Grotesk',sans-serif;
+  color:var(--text-light);
+  letter-spacing:.05em;
+}
+.toc-card-title{
+  font-size:13px;
+  font-weight:600;
+  color:var(--text);
+  line-height:1.35;
+}
+
+/* ─── lab page ─── */
+.lab-header{
+  display:flex;
+  align-items:flex-start;
+  gap:18px;
+  margin-bottom:28px;
+  flex-wrap:wrap;
+}
+.lab-num-badge{
+  width:60px;height:60px;
+  border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:22px;
+  font-weight:700;
+  color:#fff;
+  flex-shrink:0;
+}
+.lab-header-text{flex:1;min-width:0}
+.lab-header-text h2{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(18px,2.5vw,24px);
+  font-weight:700;
+  color:var(--text);
+  line-height:1.3;
+  margin-bottom:8px;
+}
+.tag-row{display:flex;flex-wrap:wrap;gap:8px}
+.tag{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  background:var(--badge-blue);
+  color:var(--primary);
+  border-radius:40px;
+  padding:4px 11px;
+  font-size:12px;
+  font-weight:600;
+}
+.tag.teal{background:var(--badge-teal);color:var(--accent)}
+.tag.sky{background:var(--badge-sky);color:var(--sky)}
+
+/* two-column info */
+.two-col{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  margin-bottom:20px;
+}
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:20px 22px;
+  box-shadow:0 1px 3px var(--shadow);
+}
+.card-title{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:14px;
+  font-weight:700;
+  color:var(--text);
+  margin-bottom:12px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.card-title .ct-dot{
+  width:8px;height:8px;
+  border-radius:50%;
+  background:var(--primary-light);
+  flex-shrink:0;
+}
+.goal-list{list-style:none;display:flex;flex-direction:column;gap:7px}
+.goal-list li{
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+  font-size:13px;
+  color:var(--text-muted);
+  line-height:1.5;
+}
+.goal-list li::before{
+  content:'✓';
+  color:var(--accent);
+  font-weight:700;
+  font-size:13px;
+  flex-shrink:0;
+  margin-top:1px;
+}
+.tools-grid{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+}
+.tool-chip{
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:5px 11px;
+  font-size:12px;
+  font-weight:600;
+  color:var(--text);
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+
+/* accordion */
+.acc-item{
+  border:1px solid var(--border);
+  border-radius:12px;
+  margin-bottom:10px;
+  overflow:hidden;
+  background:var(--surface);
+}
+.acc-btn{
+  width:100%;
+  padding:15px 18px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  cursor:pointer;
+  background:none;
+  border:none;
+  color:var(--text);
+  text-align:left;
+  font-size:14px;
+  font-weight:600;
+  font-family:'Inter',sans-serif;
+  transition:background .15s;
+}
+.acc-btn:hover{background:var(--surface2)}
+.acc-icon{font-size:18px;flex-shrink:0}
+.acc-arrow{
+  margin-left:auto;
+  font-size:12px;
+  color:var(--text-light);
+  transition:transform .25s;
+  flex-shrink:0;
+}
+.acc-item.open .acc-arrow{transform:rotate(180deg)}
+.acc-body{
+  display:none;
+  padding:4px 18px 18px;
+  font-size:13.5px;
+  color:var(--text-muted);
+  line-height:1.7;
+  border-top:1px solid var(--border);
+}
+.acc-item.open .acc-body{display:block}
+
+/* table */
+.tbl-wrap{overflow-x:auto;border-radius:11px;border:1px solid var(--border);margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{
+  background:var(--surface2);
+  color:var(--text);
+  font-weight:700;
+  padding:11px 14px;
+  text-align:left;
+  border-bottom:2px solid var(--border);
+  white-space:nowrap;
+}
+td{
+  padding:10px 14px;
+  border-bottom:1px solid var(--border);
+  color:var(--text-muted);
+  vertical-align:top;
+}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--surface2)}
+
+/* info box */
+.info-box{
+  background:var(--badge-blue);
+  border-left:4px solid var(--primary-light);
+  border-radius:0 10px 10px 0;
+  padding:14px 16px;
+  font-size:13px;
+  color:var(--text);
+  margin:12px 0;
+  line-height:1.6;
+}
+.info-box.teal{background:var(--badge-teal);border-left-color:var(--accent)}
+.info-box.sky{background:var(--badge-sky);border-left-color:var(--sky)}
+.info-box strong{display:block;margin-bottom:4px;font-size:13px;color:var(--primary)}
+.info-box.teal strong{color:var(--accent)}
+.info-box.sky strong{color:var(--sky)}
+
+/* steps */
+.step-list{list-style:none;counter-reset:steps;display:flex;flex-direction:column;gap:10px}
+.step-list li{
+  counter-increment:steps;
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  font-size:13px;
+  color:var(--text-muted);
+  line-height:1.55;
+}
+.step-list li::before{
+  content:counter(steps);
+  width:24px;height:24px;
+  border-radius:50%;
+  background:var(--primary-light);
+  color:#fff;
+  font-weight:700;
+  font-size:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  margin-top:1px;
+}
+
+/* video cards */
+.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:4px}
+.vc{
+  display:flex;
+  flex-direction:column;
+  border-radius:13px;
+  overflow:hidden;
+  border:1px solid var(--border);
+  background:var(--surface);
+  text-decoration:none;
+  color:inherit;
+  transition:box-shadow .15s,transform .1s;
+  box-shadow:0 1px 3px var(--shadow);
+}
+.vc:hover{box-shadow:0 6px 20px var(--shadow-lg);transform:translateY(-2px)}
+.vt{
+  height:110px;
+  background:linear-gradient(135deg,var(--primary) 0%,var(--accent) 100%);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.pb{
+  width:44px;height:44px;
+  background:rgba(255,255,255,.92);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;
+  color:var(--primary);
+  box-shadow:0 2px 10px rgba(0,0,0,.2);
+}
+.yt-label{
+  position:absolute;
+  bottom:8px;right:8px;
+  background:rgba(0,0,0,.55);
+  color:#fff;
+  font-size:10px;
+  font-weight:700;
+  padding:2px 7px;
+  border-radius:4px;
+  letter-spacing:.03em;
+}
+.vc-info{padding:12px 14px}
+.vc-title{font-size:12.5px;font-weight:600;color:var(--text);margin-bottom:4px;line-height:1.4}
+.vc-sub{font-size:11px;color:var(--text-light)}
+
+/* authors section */
+.authors-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:14px;
+  margin-top:4px;
+}
+.author-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:18px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  box-shadow:0 1px 3px var(--shadow);
+}
+.author-avatar{
+  width:48px;height:48px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;
+  flex-shrink:0;
+}
+.author-name{font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px}
+.author-role{font-size:12px;color:var(--text-muted)}
+
+/* ═══════════════════════════════════════
+   FOOTER
+════════════════════════════════════════ */
+footer{
+  background:var(--surface);
+  border-top:1px solid var(--border);
+  padding:18px 36px;
+  font-size:12px;
+  color:var(--text-light);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+}
+footer a{color:var(--primary-light);text-decoration:underline}
+
+/* ═══════════════════════════════════════
+   MOBILE
+════════════════════════════════════════ */
+.mob-toggle{display:none}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:90}
+
+@media (max-width:900px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.mob-open{transform:translateX(0)}
+  .main{margin-left:0 !important}
+  .mob-toggle{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .overlay.show{display:block}
+  .sb-toggle{display:none}
+  .content{padding:20px 18px 36px}
+  .topbar{padding:12px 18px}
+  .two-col{grid-template-columns:1fr}
+  .hero{padding:30px 24px}
+  footer{padding:16px 18px}
+}
+@media (max-width:480px){
+  .toc-grid{grid-template-columns:1fr}
+  .stats-bar{grid-template-columns:repeat(2,1fr)}
+  .vg{grid-template-columns:repeat(2,1fr)}
+}
+
+/* mb helpers */
+.mb1{margin-bottom:8px}
+.mb2{margin-bottom:16px}
+.mb3{margin-bottom:24px}
+.mb4{margin-bottom:32px}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<!-- ══════════ SIDEBAR ══════════ -->
+<aside class="sidebar" id="sidebar">
+  <button class="sb-toggle" id="desktopToggle" title="Yon panelni yopish/ochish">◀</button>
+
+  <div class="sb-brand">
+    <div class="sb-logo-icon">📚</div>
+    <div class="sb-logo-text">
+      <strong>Pedagogik Dasturiy<br>Vositalar</strong>
+      <span>Qo'qon DU · 60110600</span>
+    </div>
+  </div>
+
+  <nav class="sb-nav">
+
+    <div class="nav-section-title">UMUMIY</div>
+    <div class="nav-link active" onclick="showPanel('p0',this)" title="Kirish va mundarija">
+      <div class="nav-icon" style="background:rgba(99,116,219,.18)">🏠</div>
+      <span class="nav-label">Kirish va mundarija</span>
+      <span class="nav-num">00</span>
+    </div>
+
+    <div class="nav-section-title">I BO'LIM — PDV ASOSLARI</div>
+    <div class="nav-link" onclick="showPanel('p1',this)" title="PDV loyihalash — ADDIE va Bloom">
+      <div class="nav-icon" style="background:rgba(63,81,181,.2)">📐</div>
+      <span class="nav-label">PDV loyihalash — ADDIE</span>
+      <span class="nav-num">01</span>
+    </div>
+    <div class="nav-link" onclick="showPanel('p2',this)" title="Ta'limiy video va ekran yozuvlari">
+      <div class="nav-icon" style="background:rgba(2,136,209,.2)">🎬</div>
+      <span class="nav-label">Ta'limiy video va ekran</span>
+      <span class="nav-num">02</span>
+    </div>
+    <div class="nav-link" onclick="showPanel('p3',this)" title="Nazorat qiluvchi PDV">
+      <div class="nav-icon" style="background:rgba(0,105,92,.18)">📝</div>
+      <span class="nav-label">Nazorat qiluvchi PDV</span>
+      <span class="nav-num">03</span>
+    </div>
+
+    <div class="nav-section-title">II BO'LIM — VOSITALAR</div>
+    <div class="nav-link" onclick="showPanel('p4',this)" title="iSpring Suite — interaktiv kurslar">
+      <div class="nav-icon" style="background:rgba(103,58,183,.2)">⚡</div>
+      <span class="nav-label">iSpring Suite</span>
+      <span class="nav-num">04</span>
+    </div>
+    <div class="nav-link" onclick="showPanel('p5',this)" title="AutoPlay Media Studio">
+      <div class="nav-icon" style="background:rgba(230,74,25,.18)">🎮</div>
+      <span class="nav-label">AutoPlay Media Studio</span>
+      <span class="nav-num">05</span>
+    </div>
+
+    <div class="nav-section-title">III BO'LIM — ILG'OR TEXNOLOGIYALAR</div>
+    <div class="nav-link" onclick="showPanel('p6',this)" title="Moodle va MOOC platformalar">
+      <div class="nav-icon" style="background:rgba(21,101,192,.2)">🌐</div>
+      <span class="nav-label">Moodle va MOOC</span>
+      <span class="nav-num">06</span>
+    </div>
+    <div class="nav-link" onclick="showPanel('p7',this)" title="VR/AR va zamonaviy texnologiyalar">
+      <div class="nav-icon" style="background:rgba(0,105,92,.2)">🥽</div>
+      <span class="nav-label">VR/AR va zamonaviy</span>
+      <span class="nav-num">07</span>
+    </div>
+
+  </nav>
+
+  <div class="sb-footer">
+    <strong>Qo'qon Davlat Universiteti</strong>
+    O'quv qo'llanma · 2026
+  </div>
+</aside>
+
+<!-- overlay for mobile -->
+<div class="overlay" id="overlay" onclick="closeMobSidebar()"></div>
+
+<!-- ══════════ MAIN ══════════ -->
+<div class="main" id="mainArea">
+
+  <!-- topbar -->
+  <div class="topbar">
+    <button class="topbar-btn mob-toggle" id="mobToggle" title="Menyu">☰</button>
+    <div class="topbar-title" id="topbarTitle">Kirish va mundarija</div>
+    <button class="topbar-btn" onclick="toggleTheme()" title="Mavzu">🌓</button>
+  </div>
+
+  <!-- ════ PANELS ════ -->
+  <div class="content">
+
+    <!-- ─── P0: KIRISH ─── -->
+    <div class="panel active" id="p0">
+
+      <div class="hero">
+        <div class="hero-badge">📚 O'quv qo'llanma · 60110600 Matematika va informatika</div>
+        <h1>Pedagogik Dasturiy Vositalar</h1>
+        <p>Zamonaviy ta'lim texnologiyalari, interaktiv kurslar yaratish va raqamli o'quv muhitini loyihalash bo'yicha qo'llanma. 7 ta amaliy mashg'ulot va ko'plab video darslar.</p>
+        <div class="hero-meta">
+          <div class="hero-meta-item">🏛 Qo'qon Davlat Universiteti</div>
+          <div class="hero-meta-item">📅 2026 yil</div>
+          <div class="hero-meta-item">🎓 Bakalavr bosqichi</div>
+          <div class="hero-meta-item">🌐 Raqamli ta'lim</div>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-card">
+          <div class="stat-num">7</div>
+          <div class="stat-lbl">Amaliy mashg'ulot</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">130</div>
+          <div class="stat-lbl">Bet hajm</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">6+</div>
+          <div class="stat-lbl">Dasturiy vosita</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3</div>
+          <div class="stat-lbl">Bo'lim</div>
+        </div>
+      </div>
+
+      <!-- Mualliflar -->
+      <div class="section-title">
+        <div class="st-icon">👨‍🏫</div>
+        Mualliflar
+      </div>
+      <div class="authors-grid mb4">
+        <div class="author-card">
+          <div class="author-avatar">👨‍🎓</div>
+          <div>
+            <div class="author-name">X.I. Xanbabayev</div>
+            <div class="author-role">Pedagogika fanlari doktori, professor</div>
+          </div>
+        </div>
+        <div class="author-card">
+          <div class="author-avatar">👩‍🎓</div>
+          <div>
+            <div class="author-name">F.X. Rasulova</div>
+            <div class="author-role">Tayanch doktorant, Qo'qon DU</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mundarija -->
+      <div class="section-title">
+        <div class="st-icon">📋</div>
+        Mundarija
+      </div>
+
+      <div class="toc-group">
+        <div class="toc-group-title">I Bo'lim — PDV Asoslari</div>
+        <div class="toc-grid">
+          <div class="toc-card" onclick="showPanel('p1',null)">
+            <div class="toc-card-icon" style="background:#EEF0FF">📐</div>
+            <div class="toc-card-body">
+              <div class="toc-card-num">AMALIY 01</div>
+              <div class="toc-card-title">PDV loyihalash — ADDIE va Bloom taksonomiyasi</div>
+            </div>
+          </div>
+          <div class="toc-card" onclick="showPanel('p2',null)">
+            <div class="toc-card-icon" style="background:#E1F3FB">🎬</div>
+            <div class="toc-card-body">
+              <div class="toc-card-num">AMALIY 02</div>
+              <div class="toc-card-title">Ta'limiy video va ekran yozuvlari (Camtasia, Bandicam, OBS)</div>
+            </div>
+          </div>
+          <div class="toc-card" onclick="showPanel('p3',null)">
+            <div class="toc-card-icon" style="background:#E0F5F3">📝</div>
+            <div class="toc-card-body">
+              <div class="toc-card-num">AMALIY 03</div>
+              <div class="toc-card-title">Nazorat qiluvchi PDV (Hot Potatoes, MyTestX, Easy Quiz)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="toc-group">
+        <div class="toc-group-title">II Bo'lim — Vositalar</div>
+        <div class="toc-grid">
+          <div class="toc-card" onclick="showPanel('p4',null)">
+            <div class="toc-card-icon" style="background:#EDE7F6">⚡</div>
+            <div class="toc-card-body">
+              <div class="toc-card-num">AMALIY 04</div>
+              <div class="toc-card-title">iSpring Suite — interaktiv testlar va elektron kurslar</div>
+            </div>
+          </div>
+          <div class="toc-card" onclick="showPanel('p5',null)">
+            <div class="toc-card-icon" style="background:#FBE9E7">🎮</div>
+            <div class="toc-card-body">
+              <div class="toc-card-num">AMALIY 05</div>
+              <div class="toc-card-title">AutoPlay Media Studio — multimediali o'quv ilovalar</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="toc-group">
+        <div class="toc-group-title">III Bo'lim — Ilg'or Texnologiyalar</div>
+        <div class="toc-grid">
+          <div class="toc-card" onclick="showPanel('p6',null)">
+            <div class="toc-card-icon" style="background:#E3F2FD">🌐</div>
+            <div class="toc-card-body">
+              <div class="toc-card-num">AMALIY 06</div>
+              <div class="toc-card-title">Moodle LMS va MOOC platformalar yordamida masofaviy kurslar</div>
+            </div>
+          </div>
+          <div class="toc-card" onclick="showPanel('p7',null)">
+            <div class="toc-card-icon" style="background:#E8F5E9">🥽</div>
+            <div class="toc-card-body">
+              <div class="toc-card-num">AMALIY 07</div>
+              <div class="toc-card-title">VR/AR, bulutli xizmatlar va zamonaviy ta'lim texnologiyalari</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /p0 -->
+
+    <!-- ─── P1–P7: placeholder ─── -->
+    <div class="panel" id="p1">
+      <div class="lab-header">
+        <div class="lab-num-badge" style="background:linear-gradient(135deg,#3F51B5,#283593)">01</div>
+        <div class="lab-header-text">
+          <h2>PDV loyihalash — ADDIE modeli va Bloom taksonomiyasi</h2>
+          <div class="tag-row">
+            <span class="tag">📐 Loyihalash</span>
+            <span class="tag teal">⏱ 4 soat</span>
+            <span class="tag sky">🎯 Nazariy + Amaliy</span>
+          </div>
+        </div>
+      </div>
+      <!-- two-col -->
+      <div class="two-col mb2">
+        <div class="card">
+          <div class="card-title"><div class="ct-dot"></div>Mashg'ulot maqsadlari</div>
+          <ul class="goal-list">
+            <li>ADDIE modelining 5 bosqichini tushuntira olish va ta'lim loyihalarida qo'llash</li>
+            <li>Bloom taksonomiyasining 6 darajasiga mos o'quv maqsadlari yozish</li>
+            <li>Didaktik va ergonomik talablar asosida PDV ni loyihalash</li>
+            <li>Storyboard (syujet xaritasi) va loyiha pasporti tuzish</li>
+            <li>WCAG 2.1 va Miller qonunini amaliy qo'llash</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title"><div class="ct-dot" style="background:var(--accent)"></div>Qo'llaniladigan vositalar</div>
+          <div class="tools-grid">
+            <div class="tool-chip">📐 ADDIE modeli</div>
+            <div class="tool-chip">🧠 Bloom taksonomiyasi</div>
+            <div class="tool-chip">📋 Storyboard</div>
+            <div class="tool-chip">📄 Loyiha pasporti</div>
+            <div class="tool-chip">♿ WCAG 2.1</div>
+            <div class="tool-chip">🧮 Miller qonuni</div>
+            <div class="tool-chip">🗂 Canva / Miro</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nazariy ma'lumotlar -->
+      <div class="card mb2">
+        <div class="card-title"><div class="ct-dot" style="background:var(--sky)"></div>Nazariy ma'lumotlar</div>
+
+        <div class="acc-item open">
+          <button class="acc-btn" onclick="ta(this)">
+            <span class="acc-icon">🔄</span>
+            ADDIE modeli — 5 bosqichli loyihalash jarayoni
+            <span class="acc-arrow">▾</span>
+          </button>
+          <div class="acc-body">
+            <p style="margin-bottom:12px">ADDIE — Instructional Design (ta'lim loyihalash) sohasidagi eng keng tarqalgan model bo'lib, 1975 yilda Florida State University tomonidan ishlab chiqilgan. Har bir harf modelning bir bosqichini bildiradi:</p>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>#</th><th>Bosqich</th><th>Inglizcha</th><th>Asosiy faoliyat</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>A</strong></td><td>Tahlil</td><td>Analysis</td><td>Maqsadli auditoriya, ehtiyojlar, resurslar va mavjud bilim darajasini aniqlash</td></tr>
+                  <tr><td><strong>D</strong></td><td>Loyihalash</td><td>Design</td><td>O'quv maqsadlari, baholash mezonlari, kontent tuzilmasi va o'qitish strategiyalarini belgilash</td></tr>
+                  <tr><td><strong>D</strong></td><td>Ishlab chiqish</td><td>Development</td><td>O'quv materiallarini, interaktiv elementlarni va prototipni yaratish va sinab ko'rish</td></tr>
+                  <tr><td><strong>I</strong></td><td>Joriy etish</td><td>Implementation</td><td>Tayyor kursni o'quvchilarga etkazish, o'qituvchilarni tayyorlash, LMS ga yuklash</td></tr>
+                  <tr><td><strong>E</strong></td><td>Baholash</td><td>Evaluation</td><td>Formativ (jarayon) va summativ (yakuniy) baholash; natijalar asosida takomillashtirish</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="info-box" style="margin-top:12px">
+              <strong>💡 Muhim eslatma</strong>
+              ADDIE modeli chiziqli emas — har qanday bosqichdan oldingi bosqichga qaytish mumkin. Zamonaviy amaliyotda SAM (Successive Approximation Model) yoki Agile ID bilan birgalikda qo'llaniladi.
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-btn" onclick="ta(this)">
+            <span class="acc-icon">🧠</span>
+            Bloom taksonomiyasi — kognitiv darajalar
+            <span class="acc-arrow">▾</span>
+          </button>
+          <div class="acc-body">
+            <p style="margin-bottom:12px">Benjamin Bloom (1956) tomonidan yaratilgan va 2001 yilda Anderson & Krathwohl tomonidan qayta ko'rib chiqilgan taksonomiya o'quv maqsadlarini 6 kognitiv darajaga ajratadi:</p>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Daraja</th><th>O'zbek</th><th>Inglizcha</th><th>Fe'l misollari</th><th>PDV da namuна</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td><strong>Eslash</strong></td><td>Remember</td><td>aniqlash, sanash, ro'yxat tuzish</td><td>Atamalar lug'ati, testlar</td></tr>
+                  <tr><td>2</td><td><strong>Tushunish</strong></td><td>Understand</td><td>tushuntirish, izohlash, tasvirlash</td><td>Video darslar, animatsiyalar</td></tr>
+                  <tr><td>3</td><td><strong>Qo'llash</strong></td><td>Apply</td><td>qo'llash, hisoblash, bajarish</td><td>Interaktiv mashqlar, simulyatsiyalar</td></tr>
+                  <tr><td>4</td><td><strong>Tahlil</strong></td><td>Analyze</td><td>ajratish, solishtirish, tekshirish</td><td>Muammo hal qilish topshiriqlari</td></tr>
+                  <tr><td>5</td><td><strong>Baholash</strong></td><td>Evaluate</td><td>hukm chiqarish, tanqid qilish</td><td>Peer review, o'z-o'zini baholash</td></tr>
+                  <tr><td>6</td><td><strong>Yaratish</strong></td><td>Create</td><td>loyihalash, yaratish, ishlab chiqish</td><td>Loyiha topshiriqlari, portfolio</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="info-box teal" style="margin-top:12px">
+              <strong>✏️ Maqsad yozish formulasi</strong>
+              «Talaba [Bloom fe'li] + [kontent] + [shart] + [mezon]» — masalan: «Talaba ADDIE modelining bosqichlarini storyboard shaklida <em>mustaqil</em> tuza oladi (kamida 5 slayd)».
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-btn" onclick="ta(this)">
+            <span class="acc-icon">♿</span>
+            WCAG 2.1 va Miller qonuni — ergonomik talablar
+            <span class="acc-arrow">▾</span>
+          </button>
+          <div class="acc-body">
+            <div class="info-box sky" style="margin-bottom:12px">
+              <strong>♿ WCAG 2.1 (Web Content Accessibility Guidelines)</strong>
+              PDV ni barcha foydalanuvchilar uchun qulay qilishning xalqaro standarti. 4 asosiy tamoyil: <strong>Idrok etish</strong> (kontrastlik ≥ 4.5:1), <strong>Boshqarish</strong> (klaviatura bilan ishlash), <strong>Tushunish</strong> (oddiy til), <strong>Mustahkamlik</strong> (turli qurilmalarda ishlashi). A, AA, AAA darajalariga bo'linadi; ta'limda kamida <strong>AA darajasi</strong> tavsiya etiladi.
+            </div>
+            <div class="info-box" style="margin-bottom:0">
+              <strong>🧮 Miller qonuni (7±2)</strong>
+              George Miller (1956) tadqiqotlari shuni ko'rsatdiki, inson qisqa muddatli xotirasi bir vaqtning o'zida <strong>5 dan 9 gacha</strong> (7±2) alohida element saqlashi mumkin. PDV uchun amaliy qo'llanishi: bir ekranda ≤7 ta menyu elementi, ≤7 ta test savoli bloklari; kontentni kichik qismlarga bo'lish (<em>chunking</em>); 10–15 daqiqali video segmentlar.
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-btn" onclick="ta(this)">
+            <span class="acc-icon">📋</span>
+            Storyboard — syujet xaritasi tuzish
+            <span class="acc-arrow">▾</span>
+          </button>
+          <div class="acc-body">
+            <p style="margin-bottom:12px">Storyboard (syujet xaritasi) — PDV ishlab chiqishdan oldin tuzilinadigan vizual reja bo'lib, har bir ekran/slaydning mazmunini, media elementlarini va o'zaro aloqalarini ko'rsatadi.</p>
+            <ul class="step-list mb2">
+              <li>O'quv maqsadlarini aniqlab, Bloom darajasi bo'yicha tartiblashtirish</li>
+              <li>Kontent xaritasini (content map) chizish — mavzular orasidagi bog'liqlikni ko'rsatish</li>
+              <li>Har bir ekran uchun kontent, media va o'zaro aloqa turini belgilash</li>
+              <li>Navigatsiya mantig'ini loyihalash (chiziqli, tarmoqli yoki aralash)</li>
+              <li>Prototip yaratish (Canva, Miro yoki qog'oz eskiz)</li>
+              <li>Maqsadli foydalanuvchilar bilan sinab ko'rish va tuzatish kiritish</li>
+            </ul>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Ekran №</th><th>Sarlavha</th><th>Kontent</th><th>Media</th><th>O'zaro aloqa</th></tr></thead>
+                <tbody>
+                  <tr><td>01</td><td>Kirish</td><td>Mavzu nomi, maqsadlar</td><td>Logo, fon rasm</td><td>«Boshlash» tugmasi</td></tr>
+                  <tr><td>02</td><td>Nazariya</td><td>Asosiy tushunchalar matni</td><td>Infografika, animatsiya</td><td>Kengaytiriladigan qismlar</td></tr>
+                  <tr><td>03</td><td>Namuna</td><td>Ko'rsatuvchi misol</td><td>Video (2–3 daqiqa)</td><td>Pauza, takrorlash tugmalari</td></tr>
+                  <tr><td>04</td><td>Mashq</td><td>Topshiriq matni</td><td>Interaktiv element</td><td>Test / drag-and-drop</td></tr>
+                  <tr><td>05</td><td>Baholash</td><td>Natija va tushuntirish</td><td>Progress bar</td><td>«Qayta urinish» / «Keyingisi»</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-btn" onclick="ta(this)">
+            <span class="acc-icon">📄</span>
+            Loyiha pasporti — tuzilishi va namunasi
+            <span class="acc-arrow">▾</span>
+          </button>
+          <div class="acc-body">
+            <p style="margin-bottom:12px">Loyiha pasporti — PDV ishlab chiqish jarayonini rejalashtiruvchi hujjat bo'lib, barcha muhim ma'lumotlarni bir joyda jamlaydi.</p>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Bo'lim</th><th>Maydon</th><th>Namuna</th></tr></thead>
+                <tbody>
+                  <tr><td rowspan="3"><strong>Umumiy</strong></td><td>Loyiha nomi</td><td>«Algoritmlar» elektron kursi</td></tr>
+                  <tr><td>Fan / yo'nalish</td><td>Informatika, 60110600 — 3-kurs</td></tr>
+                  <tr><td>Muddatlar</td><td>01.09.2026 — 15.11.2026</td></tr>
+                  <tr><td rowspan="2"><strong>Auditoriya</strong></td><td>Maqsadli foydalanuvchi</td><td>Bakalavr talabalari (18–22 yosh)</td></tr>
+                  <tr><td>Texnik imkoniyat</td><td>Kompyuter, internet, brauzer</td></tr>
+                  <tr><td rowspan="3"><strong>Maqsadlar</strong></td><td>Umumiy maqsad</td><td>Algoritmik fikrlashni rivojlantirish</td></tr>
+                  <tr><td>Bloom darajasi</td><td>Eslash → Qo'llash → Yaratish</td></tr>
+                  <tr><td>O'lchanadigan natija</td><td>Test natijasi ≥ 70%, loyiha topshirish</td></tr>
+                  <tr><td rowspan="2"><strong>Vositalar</strong></td><td>Ishlab chiqish muhiti</td><td>iSpring Suite, Camtasia Studio</td></tr>
+                  <tr><td>Tarqatish muhiti</td><td>Moodle LMS, SCORM 2004</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /card -->
+
+      <!-- Amaliy topshiriq -->
+      <div class="card mb2">
+        <div class="card-title"><div class="ct-dot" style="background:#E64A19"></div>Amaliy topshiriq</div>
+        <ul class="step-list">
+          <li>O'z ixtisosligingizga oid mavzu tanlang va ADDIE modeli asosida <strong>loyiha pasporti</strong> tuzing</li>
+          <li>Tanlangan mavzu uchun Bloom taksonomiyasining kamida <strong>4 darajasiga mos</strong> o'quv maqsadlari yozing</li>
+          <li>Kamida <strong>5 ekranli storyboard</strong> tuzing (Canva, Miro yoki qog'oz eskiz)</li>
+          <li>WCAG 2.1 AA talablari va Miller qonuniga mos <strong>ekran dizaynini</strong> loyihalang</li>
+          <li>Tayyorlangan hujjatlarni <strong>guruhda muhokama</strong> qiling va tuzatishlar kiriting</li>
+        </ul>
+      </div>
+
+      <!-- Video darslar -->
+      <div class="card">
+        <div class="card-title"><div class="ct-dot" style="background:var(--sky)"></div>Video darslar</div>
+        <div class="vg">
+          <a class="vc" href="https://www.youtube.com/results?search_query=ADDIE+model+instructional+design+uzbek" target="_blank" rel="noopener">
+            <div class="vt" style="background:linear-gradient(135deg,#3F51B5,#1A237E)">
+              <div class="pb">▶</div>
+              <span class="yt-label">YouTube</span>
+            </div>
+            <div class="vc-info">
+              <div class="vc-title">ADDIE modeli — to'liq tushuntirish</div>
+              <div class="vc-sub">Instructional Design asoslari</div>
+            </div>
+          </a>
+          <a class="vc" href="https://www.youtube.com/results?search_query=Bloom+taksonomiyasi+ta%27lim+maqsadlari" target="_blank" rel="noopener">
+            <div class="vt" style="background:linear-gradient(135deg,#283593,#1565C0)">
+              <div class="pb">▶</div>
+              <span class="yt-label">YouTube</span>
+            </div>
+            <div class="vc-info">
+              <div class="vc-title">Bloom taksonomiyasi va o'quv maqsadlari</div>
+              <div class="vc-sub">Kognitiv darajalar amaliyotda</div>
+            </div>
+          </a>
+          <a class="vc" href="https://www.youtube.com/results?search_query=storyboard+e-learning+kurs+yaratish" target="_blank" rel="noopener">
+            <div class="vt" style="background:linear-gradient(135deg,#00695C,#004D40)">
+              <div class="pb">▶</div>
+              <span class="yt-label">YouTube</span>
+            </div>
+            <div class="vc-info">
+              <div class="vc-title">Storyboard yaratish — e-learning</div>
+              <div class="vc-sub">Canva va Miro da amaliy</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="panel" id="p2">
+      <div class="lab-header">
+        <div class="lab-num-badge" style="background:linear-gradient(135deg,#0288D1,#01579B)">02</div>
+        <div class="lab-header-text">
+          <h2>Ta'limiy video va ekran yozuvlari</h2>
+          <div class="tag-row">
+            <span class="tag sky">🎬 Camtasia · Bandicam · OBS</span>
+            <span class="tag teal">⏱ 4 soat</span>
+          </div>
+        </div>
+      </div>
+      <div class="two-col mb2">
+        <div class="card">
+          <div class="card-title"><div class="ct-dot"></div>Mashg'ulot maqsadlari</div>
+          <ul class="goal-list">
+            <li>Camtasia Studio da multi-track video montaj qilish va ekran yozuvlarini tahrirlash</li>
+            <li>Bandicam yordamida yuqori sifatli ekran va o'yin yozuvlarini olish</li>
+            <li>OBS Studio da erkin yozuv va jonli translyatsiya sozlamalarini o'rnatish</li>
+            <li>Ta'limiy video ma'ruza metodikasini 6 bosqich bo'yicha qo'llash</li>
+            <li>Tayyor videoni MP4 formatida eksport qilish va LMS ga yuklash</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title"><div class="ct-dot" style="background:var(--sky)"></div>Qo'llaniladigan vositalar</div>
+          <div class="tools-grid">
+            <div class="tool-chip">🎬 Camtasia Studio</div>
+            <div class="tool-chip">📹 Bandicam</div>
+            <div class="tool-chip">📡 OBS Studio</div>
+            <div class="tool-chip">✂️ Timeline Editor</div>
+            <div class="tool-chip">🔍 Zoom-n-Pan</div>
+            <div class="tool-chip">💬 Callouts</div>
+            <div class="tool-chip">📊 Inline Quiz</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb2">
+        <div class="card-title"><div class="ct-dot" style="background:var(--sky)"></div>Nazariy ma'lumotlar</div>
+
+        <div class="acc-item open">
+          <button class="acc-btn" onclick="ta(this)">
+            <span class="acc-icon">🎬</span>
+            Camtasia Studio — asosiy imkoniyatlar
+            <span class="acc-arrow">▾</span>
+          </button>
+          <div class="acc-body">
+            <p style="margin-bottom:12px">Camtasia Studio (TechSmith) — ta'limiy video va ekran yozuvlari uchun eng mashhur professional dastur. Sodda interfeysi va kuchli montaj imkoniyatlari bilan ajralib turadi.</p>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Vosita</th><th>Vazifasi</th><th>Ta'limdagi qo'llanishi</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Multi-track Timeline</strong></td><td>Bir nechta video, audio, annotatsiya treklarini parallel tahrirlash</td><td>Video ma'ruzaga izoh va subtitle qo'shish</td></tr>
+                  <tr><td><strong>Zoom-n-Pan</strong></td><td>Ekranning kerakli qismini avtomatik kattalashtirish va siljitish</td><td>Dastur interfeysini ko'rsatishda diqqatni yo'naltirish</td></tr>
+                  <tr><td><strong>Callouts</strong></td><td>Strelkalar, belgilar, matn qutilar — animatsion izohlar</td><td>Muhim elementlarni belgilash va tushuntirish</td></tr>
+                  <tr><td><strong>Inline Quiz</strong></td><td>Video ichiga interaktiv savollar joylashtirish</td><td>Bilimni tekshirish, diqqatni ushlab turish</td></tr>
+                  <tr><td><strong>Transitions</strong></td><td>Sahna o'tishlari va animatsiyalar</td><td>Mavzular orasidagi mantiqiy ulanish</td></tr>
+                  <tr><td><strong>Smart Player</strong></td><td>Interaktiv HTML5 pleyer</td><td>Moodle va veb-saytga joylash</td></tr>
+                  <tr><td><strong>MP4 / SCORM eksport</strong></td><td>Turli formatlarda chiqarish</td><td>LMS ga yuklash, YouTube da tarqatish</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-btn" onclick="ta(this)">
+            <span class="acc-icon">📹</span>
+            Bandicam — ekran va o'yin yozuvlari
+            <span class="acc-arrow">▾</span>
+          </button>
+          <div class="acc-body">
+            <p style="margin-bottom:12px">Bandicam (Bandisoft) — yuqori sifatli ekran yozuvlari uchun engil va samarali dastur. Ayniqsa dasturiy ta'minotni ko'rsatuvchi ta'limiy videolar uchun qulay.</p>
+            <div class="info-box sky" style="margin-bottom:12px">
+              <strong>⌨️ Asosiy klaviatura yorliqlari</strong>
+              <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px">
+                <span class="tool-chip"><kbd style="background:#1A237E;color:#fff;padding:2px 6px;border-radius:4px;font-size:11px">F12</kbd> Yozuvni boshlash / to'xtatish</span>
+                <span class="tool-chip"><kbd style="background:#1A237E;color:#fff;padding:2px 6px;border-radius:4px;font-size:11px">Shift+F12</kbd> Pauza / davom ettirish</span>
+                <span class="tool-chip"><kbd style="background:#1A237E;color:#fff;padding:2px 6px;border-radius:4px;font-size:11px">F11</kbd> Skrinshot olish</span>
+              </div>
+            </div>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Rejim</th><th>Qo'llanishi</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Ekran yozuvi</strong></td><td>Butun ekran, belgilangan maydon yoki oyna yozuvi</td></tr>
+                  <tr><td><strong>O'yin yozuvi</strong></td><td>DirectX/OpenGL o'yinlari uchun maxsus rejim, yuqori FPS</td></tr>
+                  <tr><td><strong>Qurilma yozuvi</strong></td><td>Veb-kamera, HDMI qurilmalar va konsollardan yozish</td></tr>
+                  <tr><td><strong>Chiqish formati</strong></td><td>H.264/MP4 — kichik hajm, yuqori sifat; AVI ham mavjud</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-btn" onclick="ta(this)">
+            <span class="acc-icon">📡</span>
+            OBS Studio — bepul ochiq kodli yozuv va translyatsiya
+            <span class="acc-arrow">▾</span>
+          </button>
+          <div class="acc-body">
+            <p style="margin-bottom:12px">OBS Studio (Open Broadcaster Software) — bepul, ochiq kodli dastur bo'lib, ekran yozuvi va jonli translyatsiya (streaming) uchun keng qo'llaniladi.</p>
+            <ul class="goal-list" style="margin-bottom:12px">
+              <li>Bir nechta <strong>Scenes</strong> (sahnalar) — ekran, kamera, slaydlar orasida tez almashtirish</li>
+              <li>Har bir sahna uchun <strong>Sources</strong> — ekran, oyna, kamera, rasm, matn</li>
+              <li><strong>Audio Mixer</strong> — mikrofon va tizim ovozini alohida boshqarish</li>
+              <li><strong>Filters</strong> — shovqin kamaytirish, kompressiya, rang tuzatish</li>
+              <li><strong>Virtual Camera</strong> — Zoom, Teams, Meet da ishlatish</li>
+            </ul>
+            <div class="info-box teal">
+              <strong>🆓 Litsenziya va narx</strong>
+              OBS Studio to'liq bepul va GPLv2 litsenziyasi ostida tarqatiladi. Windows, macOS va Linux da ishlaydi. YouTube, Twitch, Facebook Live va Moodle Big Blue Button bilan integratsiya qilish mumkin.
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-btn" onclick="ta(this)">
+            <span class="acc-icon">🎓</span>
+            Ta'limiy video ma'ruza metodikasi — 6 bosqich
+            <span class="acc-arrow">▾</span>
+          </button>
+          <div class="acc-body">
+            <ul class="step-list">
+              <li><strong>Rejalashtirish:</strong> Mavzu, maqsadli auditoriya, Bloom darajasi va vaqt chegarasini (5–15 daqiqa) aniqlash</li>
+              <li><strong>Storyboard:</strong> Ekranlar, matn, animatsiyalar va o'tishlarni oldindan loyihalash</li>
+              <li><strong>Yozuv maydoni:</strong> Shovqinsiz xona, sifatli mikrofon, 1920×1080 (Full HD) yozuv sozlamasi</li>
+              <li><strong>Yozish:</strong> Bandicam yoki OBS da yozuv olish; xatolarni belgilab ketish (qayta yozish uchun)</li>
+              <li><strong>Montaj:</strong> Camtasia da keraksiz qismlarga qirqish, zoom, callouts va quiz qo'shish</li>
+              <li><strong>Eksport va tarqatish:</strong> MP4 (H.264, 720p yoki 1080p) va ixtiyoriy SCORM formatida saqlash</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb2">
+        <div class="card-title"><div class="ct-dot" style="background:#E64A19"></div>Amaliy topshiriq</div>
+        <ul class="step-list">
+          <li>Bandicam yordamida o'z ixtisosligingizga oid <strong>5–7 daqiqalik ekran yozuvi</strong> oling</li>
+          <li>Yozuvni Camtasia Studio da oching va <strong>keraksiz qismlarga qirqing</strong></li>
+          <li>Kamida 3 ta <strong>Callout</strong> va 1 ta <strong>Zoom-n-Pan</strong> effekti qo'shing</li>
+          <li>Video ichiga <strong>1 ta Inline Quiz</strong> (savol) joylashtiring</li>
+          <li>Tayyor videoni <strong>MP4 formatida</strong> eksport qiling (1280×720, H.264)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><div class="ct-dot" style="background:var(--sky)"></div>Video darslar</div>
+        <div class="vg">
+          <a class="vc" href="https://www.youtube.com/results?search_query=Camtasia+Studio+ekran+yozuvi+dars" target="_blank" rel="noopener">
+            <div class="vt" style="background:linear-gradient(135deg,#0288D1,#01579B)">
+              <div class="pb">▶</div><span class="yt-label">YouTube</span>
+            </div>
+            <div class="vc-info">
+              <div class="vc-title">Camtasia Studio — to'liq qo'llanma</div>
+              <div class="vc-sub">Ekran yozuvi va montaj asoslari</div>
+            </div>
+          </a>
+          <a class="vc" href="https://www.youtube.com/results?search_query=Bandicam+ekran+yozish+sozlash" target="_blank" rel="noopener">
+            <div class="vt" style="background:linear-gradient(135deg,#1565C0,#0D47A1)">
+              <div class="pb">▶</div><span class="yt-label">YouTube</span>
+            </div>
+            <div class="vc-info">
+              <div class="vc-title">Bandicam — sozlash va yozuv olish</div>
+              <div class="vc-sub">F12 va asosiy sozlamalar</div>
+            </div>
+          </a>
+          <a class="vc" href="https://www.youtube.com/results?search_query=OBS+Studio+o%27zbek+ekran+yozish" target="_blank" rel="noopener">
+            <div class="vt" style="background:linear-gradient(135deg,#283593,#1A237E)">
+              <div class="pb">▶</div><span class="yt-label">YouTube</span>
+            </div>
+            <div class="vc-info">
+              <div class="vc-title">OBS Studio — boshlang'ich sozlash</div>
+              <div class="vc-sub">Scenes, Sources va Audio</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="panel" id="p3">
+      <div class="lab-header">
+        <div class="lab-num-badge" style="background:linear-gradient(135deg,#00695C,#004D40)">03</div>
+        <div class="lab-header-text">
+          <h2>Nazorat qiluvchi pedagogik dasturiy vositalar</h2>
+          <div class="tag-row">
+            <span class="tag teal">📝 Hot Potatoes · MyTestX · Easy Quiz</span>
+            <span class="tag teal">⏱ 4 soat</span>
+          </div>
+        </div>
+      </div>
+      <div class="two-col mb2">
+        <div class="card">
+          <div class="card-title"><div class="ct-dot"></div>Mashg'ulot maqsadlari</div>
+          <ul class="goal-list">
+            <li>Hot Potatoes ning 6 modulida interaktiv topshiriqlar yaratish</li>
+            <li>MyTestX (Editor + Student + Server) da test tuzish va tarmoqda o'tkazish</li>
+            <li>Easy Quiz, Google Forms, Kahoot!, Quizlet va Quizizz imkoniyatlarini solishtirish</li>
+            <li>Haladyna 7 qoidasiga asoslanib sifatli test savollari yozish</li>
+            <li>Testlarni LMS va veb-saytlarga integratsiya qilish</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title"><div class="ct-dot" style="background:var(--accent)"></div>Qo'llaniladigan vositalar</div>
+          <div class="tools-grid">
+            <div class="tool-chip">🥔 Hot Potatoes</div>
+            <div class="tool-chip">📝 MyTestX</div>
+            <div class="tool-chip">✅ Easy Quiz</div>
+            <div class="tool-chip">📋 Google Forms</div>
+            <div class="tool-chip">🎮 Kahoot!</div>
+            <div class="tool-chip">📚 Quizlet</div>
+            <div class="tool-chip">🏆 Quizizz</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb2">
+        <div class="card-title"><div class="ct-dot" style="background:var(--sky)"></div>Nazariy ma'lumotlar</div>
+
+        <div class="acc-item open">
+          <button class="acc-btn" onclick="ta(this)">
+            <span class="acc-icon">🥔</span>
+            Hot Potatoes — 6 modul
+            <span class="acc-arrow">▾</span>
+          </button>
+          <div class="acc-body">
+            <p style="margin-bottom:12px">Hot Potatoes (University of Victoria, Kanada) — bepul interaktiv topshiriqlar yaratish uchun dasturlar to'plami. HTML5 formatida eksport qiladi va hamma brauzerda ishlaydi.</p>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Modul</th><th>Topshiriq turi</th><th>Qo'llanishi</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>JQuiz</strong></td><td>Ko'p tanlovli, qisqa javobli, aralash testlar</td><td>Bilimni tezkor tekshirish</td></tr>
+                  <tr><td><strong>JCloze</strong></td><td>Bo'sh joy to'ldirish (cloze test)</td><td>Atama va ta'riflarni o'rganish</td></tr>
+                  <tr><td><strong>JMatch</strong></td><td>Juftlashtirish (drag-and-drop)</td><td>Tushunchalarni tushunishni tekshirish</td></tr>
+                  <tr><td><strong>JCross</strong></td><td>Krossvord</td><td>Lug'atni mustahkamlash</td></tr>
+                  <tr><td><strong>JMix</strong></td><td>Jumlani to'g'ri tartibga solish</td><td>Ketma-ketlik va grammatikani o'rgatish</td></tr>
+                  <tr><td><strong>The Masher</strong></td><td>Barcha modullarni bitta paketga birlashtirish</td><td>To'liq dars paketi sifatida tarqatish</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-btn" onclick="ta(this)">
+            <span class="acc-icon">📝</span>
+            MyTestX — lokal tarmoq test tizimi
+            <span class="acc-arrow">▾</span>
+          </button>
+          <div class="acc-body">
+            <p style="margin-bottom:12px">MyTestX — o'quv muassasalari uchun mo'ljallangan lokal tarmoq test tizimi. Uch komponent birgalikda ishlaydi:</p>
+            <ul class="step-list mb2">
+              <li><strong>MyTestEditor</strong> — test yaratish va tahrirlash muhiti; 8 xil savol turi: birini tanlash, bir nechtasini tanlash, juftlashtirish, tartiblashtirish, matn kiritish, rasm tanlash va b.</li>
+              <li><strong>MyTestStudent</strong> — talabalar kompyuterida ishlaydigan test o'tkazish moduli; tarmoq orqali testni oladi va natijani serverga yuboradi</li>
+              <li><strong>MyTestServer</strong> — markaziy server moduli; barcha talabalar natijalarini real vaqtda kuzatish, statistika va eksport (Excel)</li>
+            </ul>
+            <div class="info-box">
+              <strong>🏫 Maktab va universitetlarda qo'llash</strong>
+              Kompyuter sinfi lokal tarmog'ida internet siz ham ishlaydi. Talabalar testni bir vaqtda bajaradilar, o'qituvchi ekranida barcha natijalar ko'rinadi.
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-btn" onclick="ta(this)">
+            <span class="acc-icon">🌐</span>
+            Onlayn platformalar — taqqoslash
+            <span class="acc-arrow">▾</span>
+          </button>
+          <div class="acc-body">
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Platforma</th><th>Afzallik</th><th>Cheklov</th><th>Narx</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Google Forms</strong></td><td>Google Drive integratsiyasi, statistika</td><td>Oddiy dizayn, cheklangan interaktivlik</td><td>Bepul</td></tr>
+                  <tr><td><strong>Kahoot!</strong></td><td>O'yin formati, real-vaqt reyting</td><td>Faqat sinf sharoiti uchun qulay</td><td>Freemium</td></tr>
+                  <tr><td><strong>Quizlet</strong></td><td>Flashcard + test, o'rganish rejimlari</td><td>Ilg'or funksiyalar pullik</td><td>Freemium</td></tr>
+                  <tr><td><strong>Quizizz</strong></td><td>Uyda bajarish rejimi, animatsiyalar</td><td>Reklama bepul versiyada</td><td>Freemium</td></tr>
+                  <tr><td><strong>Easy Quiz</strong></td><td>Sodda interfeys, o'zbek tilida</td><td>Cheklangan savol turlari</td><td>Bepul</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-btn" onclick="ta(this)">
+            <span class="acc-icon">✍️</span>
+            Haladyna 7 qoidasi — sifatli test savollar yozish
+            <span class="acc-arrow">▾</span>
+          </button>
+          <div class="acc-body">
+            <p style="margin-bottom:12px">Thomas Haladyna (1999) test yaratish bo'yicha ilmiy asoslangan 7 ta qoidani ishlab chiqdi:</p>
+            <ul class="step-list">
+              <li><strong>Muammo aniq:</strong> Savol tanlovlarsiz ham ma'noli bo'lishi kerak</li>
+              <li><strong>Grammatik to'g'rilik:</strong> Barcha javob tanlovlari stem bilan grammatik mos kelishi kerak</li>
+              <li><strong>Uzunlik tengligi:</strong> To'g'ri javob boshqalardan sezilarli darajada uzun/qisqa bo'lmasligi</li>
+              <li><strong>Mantiqiy tartib:</strong> Raqamli javoblar kichikdan kattaga yoki alfavit bo'yicha</li>
+              <li><strong>"Hammasi to'g'ri / barchasi noto'g'ri" yo'q:</strong> Bunday tanlovlar testni murakkamlashtiradi</li>
+              <li><strong>Distraktorlar ishonchli:</strong> Noto'g'ri javoblar ham mantiqiy va jozibali bo'lishi kerak</li>
+              <li><strong>Faqat bitta to'g'ri javob:</strong> Agar bir nechta to'g'ri bo'lsa — savol qayta tuzilishi lozim</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb2">
+        <div class="card-title"><div class="ct-dot" style="background:#E64A19"></div>Amaliy topshiriq</div>
+        <ul class="step-list">
+          <li>Hot Potatoes JQuiz modulida <strong>10 savollik test</strong> yarating (kamida 2 xil savol turi)</li>
+          <li>JCloze yordamida o'z fanidagi <strong>asosiy atamalar bo'yicha</strong> bo'sh joy to'ldirish topshirig'i tuzing</li>
+          <li>MyTestEditor da <strong>20 savollik yakuniy test</strong> yarating va MyTestServer orqali sinf tarmog'ida o'tkazing</li>
+          <li>Haladyna 7 qoidasini qo'llab, kamida <strong>5 ta ko'p tanlovli savol</strong> sifatini tekshiring va takomillashtiring</li>
+          <li>Google Forms da test yaratib, havola orqali <strong>guruh a'zolariga yuboring</strong> va natijalarni tahlil qiling</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><div class="ct-dot" style="background:var(--sky)"></div>Video darslar</div>
+        <div class="vg">
+          <a class="vc" href="https://www.youtube.com/results?search_query=Hot+Potatoes+interaktiv+test+yaratish" target="_blank" rel="noopener">
+            <div class="vt" style="background:linear-gradient(135deg,#00695C,#004D40)">
+              <div class="pb">▶</div><span class="yt-label">YouTube</span>
+            </div>
+            <div class="vc-info">
+              <div class="vc-title">Hot Potatoes — JQuiz va JCloze</div>
+              <div class="vc-sub">Interaktiv topshiriqlar yaratish</div>
+            </div>
+          </a>
+          <a class="vc" href="https://www.youtube.com/results?search_query=MyTestX+test+yaratish+tarmoq" target="_blank" rel="noopener">
+            <div class="vt" style="background:linear-gradient(135deg,#2E7D32,#1B5E20)">
+              <div class="pb">▶</div><span class="yt-label">YouTube</span>
+            </div>
+            <div class="vc-info">
+              <div class="vc-title">MyTestX — to'liq qo'llanma</div>
+              <div class="vc-sub">Editor, Student, Server</div>
+            </div>
+          </a>
+          <a class="vc" href="https://www.youtube.com/results?search_query=Kahoot+Quizizz+onlayn+test+dars" target="_blank" rel="noopener">
+            <div class="vt" style="background:linear-gradient(135deg,#F57F17,#E65100)">
+              <div class="pb">▶</div><span class="yt-label">YouTube</span>
+            </div>
+            <div class="vc-info">
+              <div class="vc-title">Kahoot! va Quizizz — darsda qo'llash</div>
+              <div class="vc-sub">O'yin asosidagi baholash</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="panel" id="p4">
+      <div class="lab-header">
+        <div class="lab-num-badge" style="background:linear-gradient(135deg,#7B1FA2,#4A148C)">04</div>
+        <div class="lab-header-text">
+          <h2>iSpring Suite — interaktiv testlar va elektron kurslar</h2>
+          <div class="tag-row">
+            <span class="tag">⚡ iSpring Suite</span>
+            <span class="tag teal">⏱ 4 soat</span>
+          </div>
+        </div>
+      </div>
+      <div class="two-col mb2">
+        <div class="card">
+          <div class="card-title"><div class="ct-dot"></div>Mashg'ulot maqsadlari</div>
+          <ul class="goal-list">
+            <li>iSpring Suite ning 5 modulida interaktiv ta'lim kontenti yaratish</li>
+            <li>QuizMaker da murakkab testlar va so'rovnomalar tuzish</li>
+            <li>TalkMaster da dialog simulyatsiyalari loyihalash</li>
+            <li>8 slaydli elektron kurs stsenariy xaritasini tuzish</li>
+            <li>SCORM 2004 formatida eksport qilib Moodle ga yuklash</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title"><div class="ct-dot" style="background:#7B1FA2"></div>Qo'llaniladigan vositalar</div>
+          <div class="tools-grid">
+            <div class="tool-chip">⚡ iSpring Suite</div>
+            <div class="tool-chip">📊 Converter Pro</div>
+            <div class="tool-chip">📝 QuizMaker</div>
+            <div class="tool-chip">💬 TalkMaster</div>
+            <div class="tool-chip">🎥 Cam Pro</div>
+            <div class="tool-chip">🎨 Visuals</div>
+            <div class="tool-chip">📦 SCORM 2004</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb2">
+        <div class="card-title"><div class="ct-dot" style="background:var(--sky)"></div>Nazariy ma'lumotlar</div>
+
+        <div class="acc-item open">
+          <button class="acc-btn" onclick="ta(this)">
+            <span class="acc-icon">⚡</span>
+            iSpring Suite — 5 asosiy modul
+            <span class="acc-arrow">▾</span>
+          </button>
+          <div class="acc-body">
+            <p style="margin-bottom:12px">iSpring Suite (iSpring Solutions) — Microsoft PowerPoint ga o'rnatiladigan professional elektron kurs yaratish vositasi. PowerPoint slaydlarini interaktiv SCORM kursga aylantiradi.</p>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Modul</th><th>Vazifasi</th><th>Chiqish formati</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Converter Pro</strong></td><td>PowerPoint → HTML5 / SCORM kursga aylantirish; animatsiyalar saqlanadi</td><td>HTML5, SCORM 1.2 / 2004</td></tr>
+                  <tr><td><strong>QuizMaker</strong></td><td>14 xil savol turi; tarmoq bo'yicha baho qo'yish; ko'p urinish</td><td>HTML5, Flash, SCORM</td></tr>
+                  <tr><td><strong>TalkMaster</strong></td><td>Tarmoqli dialog simulyatsiyasi; personaj reaktsiyalari; noto'g'ri javob yo'li</td><td>HTML5</td></tr>
+                  <tr><td><strong>Cam Pro</strong></td><td>Ekran yozuvi + veb-kamera; Camtasia uslubida montaj</td><td>MP4, HTML5</td></tr>
+                  <tr><td><strong>Visuals</strong></td><td>Personajlar, fon sahnalar, ob'ektlar kutubxonasi (500+)</td><td>PNG, SVG kutubxona</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-btn" onclick="ta(this)">
+            <span class="acc-icon">🗺</span>
+            8 slaydli elektron kurs stsenariy xaritasi
+            <span class="acc-arrow">▾</span>
+          </button>
+          <div class="acc-body">
+            <p style="margin-bottom:12px">iSpring Suite bilan elektron kurs yaratishda quyidagi 8 bosqichli tuzilma tavsiya etiladi:</p>
+            <ul class="step-list">
+              <li><strong>Muqova slayd:</strong> Kurs nomi, fan, muallif, belgilash (branding)</li>
+              <li><strong>Maqsadlar:</strong> Bloom asosida 3–5 ta o'lchanadigan o'quv natijasi</li>
+              <li><strong>Kirish:</strong> Mavzuning ahamiyati, real vaziyat misoli (hook)</li>
+              <li><strong>Nazariya 1:</strong> Birinchi asosiy tushuncha; infografika yoki animatsiya</li>
+              <li><strong>Nazariya 2:</strong> Ikkinchi asosiy tushuncha; video yoki dialog simulyatsiyasi</li>
+              <li><strong>Amaliy misol:</strong> Scenario-based learning — real muammo va yechim</li>
+              <li><strong>Bilimni tekshirish:</strong> QuizMaker — 5–10 savollik test; ≥70% o'tish mezoni</li>
+              <li><strong>Xulosa:</strong> Asosiy fikrlar, resurslar havolasi, sertifikat (ixtiyoriy)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-btn" onclick="ta(this)">
+            <span class="acc-icon">📦</span>
+            SCORM eksport va LMS ga yuklash
+            <span class="acc-arrow">▾</span>
+          </button>
+          <div class="acc-body">
+            <p style="margin-bottom:12px">SCORM (Sharable Content Object Reference Model) — e-learning kontentini LMS bilan integratsiya qiluvchi standart.</p>
+            <ul class="step-list mb2">
+              <li>iSpring Publish menyusidan <strong>LMS (SCORM 2004)</strong> ni tanlang</li>
+              <li>O'tish mezoni (completion criteria): <strong>Quiz natijasi ≥ 70%</strong> yoki barcha slaydlarni ko'rish</li>
+              <li>ZIP arxiv sifatida saqlang va Moodle → Kursga faoliyat qo'shish → <strong>SCORM paketi</strong> ga yuklang</li>
+              <li>Moodle avtomatik ravishda <strong>talabalar natijalarini</strong> (vaqt, urinishlar, ball) saqlaydi</li>
+            </ul>
+            <div class="info-box">
+              <strong>🔄 SCORM versiyalari</strong>
+              SCORM 1.2 — keng qo'llab-quvvatlanadi, oddiy; SCORM 2004 — to'liq navigatsiya nazorati, xBatch (xAPI) ga o'tishga zamin. Moodle ikkalasini ham qo'llab-quvvatlaydi.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb2">
+        <div class="card-title"><div class="ct-dot" style="background:#E64A19"></div>Amaliy topshiriq</div>
+        <ul class="step-list">
+          <li>PowerPoint da <strong>8 slaydli kurs</strong> tayyorlab, iSpring Converter Pro orqali HTML5 ga aylantiring</li>
+          <li>QuizMaker da <strong>10 savollik test</strong> yarating (kamida 3 xil savol turi; o'tish mezoni 70%)</li>
+          <li>TalkMaster da <strong>3 sahnali dialog simulyatsiyasi</strong> tuzing (to'g'ri va noto'g'ri yo'llar)</li>
+          <li>Tayyor kursni <strong>SCORM 2004</strong> formatida eksport qiling</li>
+          <li>SCORM paketini Moodle test kursiga yuklang va <strong>talaba sifatida sinab ko'ring</strong></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><div class="ct-dot" style="background:var(--sky)"></div>Video darslar</div>
+        <div class="vg">
+          <a class="vc" href="https://www.youtube.com/results?search_query=iSpring+Suite+elektron+kurs+yaratish" target="_blank" rel="noopener">
+            <div class="vt" style="background:linear-gradient(135deg,#7B1FA2,#4A148C)">
+              <div class="pb">▶</div><span class="yt-label">YouTube</span>
+            </div>
+            <div class="vc-info">
+              <div class="vc-title">iSpring Suite — to'liq qo'llanma</div>
+              <div class="vc-sub">PowerPoint dan elektron kurs</div>
+            </div>
+          </a>
+          <a class="vc" href="https://www.youtube.com/results?search_query=iSpring+QuizMaker+test+yaratish" target="_blank" rel="noopener">
+            <div class="vt" style="background:linear-gradient(135deg,#6A1B9A,#38006b)">
+              <div class="pb">▶</div><span class="yt-label">YouTube</span>
+            </div>
+            <div class="vc-info">
+              <div class="vc-title">iSpring QuizMaker — test va so'rovnoma</div>
+              <div class="vc-sub">14 xil savol turi amaliyotda</div>
+            </div>
+          </a>
+          <a class="vc" href="https://www.youtube.com/results?search_query=SCORM+Moodle+kurs+yuklash" target="_blank" rel="noopener">
+            <div class="vt" style="background:linear-gradient(135deg,#1565C0,#0D47A1)">
+              <div class="pb">▶</div><span class="yt-label">YouTube</span>
+            </div>
+            <div class="vc-info">
+              <div class="vc-title">SCORM paketini Moodle ga yuklash</div>
+              <div class="vc-sub">Talabalar natijalarini kuzatish</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="panel" id="p5">
+      <div class="lab-header">
+        <div class="lab-num-badge" style="background:linear-gradient(135deg,#E64A19,#BF360C)">05</div>
+        <div class="lab-header-text">
+          <h2>AutoPlay Media Studio — multimediali o'quv ilovalar</h2>
+          <div class="tag-row">
+            <span class="tag">🎮 AutoPlay Media Studio</span>
+            <span class="tag teal">⏱ 4 soat</span>
+          </div>
+        </div>
+      </div>
+      <div class="two-col mb2">
+        <div class="card">
+          <div class="card-title"><div class="ct-dot"></div>Mashg'ulot maqsadlari</div>
+          <ul class="goal-list">
+            <li>AutoPlay Media Studio interfeysi: Pages, Objects, Actions, Variables, Plugins</li>
+            <li>Kursor hodisalari va tugmalar uchun amallar (Actions) belgilash</li>
+            <li>6 bo'limli multimediali darslik tuzilmasini loyihalash</li>
+            <li>UI/UX qoidalariga mos interaktiv navigatsiya yaratish</li>
+            <li>Tayyor ilovani CD/DVD autorun yoki EXE formatida chiqarish</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title"><div class="ct-dot" style="background:#E64A19"></div>Qo'llaniladigan vositalar</div>
+          <div class="tools-grid">
+            <div class="tool-chip">🎮 AutoPlay Media Studio</div>
+            <div class="tool-chip">📄 Pages</div>
+            <div class="tool-chip">🖼 Objects</div>
+            <div class="tool-chip">⚙️ Actions</div>
+            <div class="tool-chip">📐 Variables</div>
+            <div class="tool-chip">🔌 Plugins</div>
+            <div class="tool-chip">💿 AutoRun</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb2">
+        <div class="card-title"><div class="ct-dot" style="background:var(--sky)"></div>Nazariy ma'lumotlar</div>
+
+        <div class="acc-item open">
+          <button class="acc-btn" onclick="ta(this)">
+            <span class="acc-icon">🎮</span>
+            AutoPlay Media Studio — asosiy komponentlar
+            <span class="acc-arrow">▾</span>
+          </button>
+          <div class="acc-body">
+            <p style="margin-bottom:12px">AutoPlay Media Studio (Indigo Rose Software) — CD/DVD va USB multimediali ilovalar hamda interaktiv darsliklar yaratish uchun mo'ljallangan vizual dasturlash muhiti. Kod yozmasdan sürükle-bırak usulida ishlanadi.</p>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Komponent</th><th>Tavsifi</th><th>Misol</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Pages</strong></td><td>Ilovaning har bir ekrani; cheksiz sahifalar yaratish mumkin</td><td>Kirish sahifasi, mavzu sahifalari, test sahifasi</td></tr>
+                  <tr><td><strong>Objects</strong></td><td>Sahifaga qo'shiladigan elementlar: tugma, matn, rasm, video, flash, Web</td><td>«Keyingisi» tugmasi, YouTube video, PDF ko'rish</td></tr>
+                  <tr><td><strong>Actions</strong></td><td>Ob'ektlarga hodisa asosida bajariladigan amallar: sahifaga o'tish, ovoz ijro etish, faylni ochish</td><td>Tugma bosilganda → Keyingi sahifaga o'tish</td></tr>
+                  <tr><td><strong>Variables</strong></td><td>Ma'lumotlarni saqlash va shartli navigatsiya; foydalanuvchi nomini, testbal ni saqlash</td><td>%Score% — test balini saqlash</td></tr>
+                  <tr><td><strong>Plugins</strong></td><td>Qo'shimcha imkoniyatlar: PDF ko'rish, Flash, media ijro etish</td><td>PDF Viewer plugin — PDF faylni ochish</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-btn" onclick="ta(this)">
+            <span class="acc-icon">📚</span>
+            6 bo'limli multimediali darslik tuzilmasi
+            <span class="acc-arrow">▾</span>
+          </button>
+          <div class="acc-body">
+            <ul class="step-list">
+              <li><strong>Muqova sahifasi:</strong> Fan nomi, logo, muallif, «Kirish» tugmasi; fon musiqa (ixtiyoriy)</li>
+              <li><strong>Mundarija:</strong> Barcha mavzularga havola tugmalari; progress bar yoki mavzu ko'rsatkichi</li>
+              <li><strong>Nazariy materiallar:</strong> Har mavzu uchun alohida sahifa — matn, rasm, animatsiya, video</li>
+              <li><strong>Ko'rgazmali misollar:</strong> Real hayot misollari; "Izoh ko'rish" tugmali interaktiv sxemalar</li>
+              <li><strong>Mustahkamlash testlari:</strong> Har mavzu oxirida 5–10 savollik test; natijani ko'rsatuvchi sahifa</li>
+              <li><strong>Yakuniy sahifa:</strong> Umumiy baho, sertifikat (PDF chiqarish), muallif aloqa ma'lumotlari</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-btn" onclick="ta(this)">
+            <span class="acc-icon">🎨</span>
+            UI/UX qoidalari — interaktiv navigatsiya
+            <span class="acc-arrow">▾</span>
+          </button>
+          <div class="acc-body">
+            <ul class="goal-list" style="margin-bottom:12px">
+              <li>Barcha sahifalarda <strong>bir xil navigatsiya paneli</strong> — Oldingi / Keyingi / Mundarija tugmalari</li>
+              <li>Tugma o'lchamlari <strong>minimum 44×44 piksel</strong> (barmoq bilan bosish uchun qulay)</li>
+              <li>Fon va matn orasida <strong>kontrastlik ≥ 4.5:1</strong> (WCAG AA)</li>
+              <li>Bir sahifada <strong>maksimum 7 ta faol element</strong> (Miller qonuni)</li>
+              <li>Faol sahifa navigatsiyada <strong>boshqa rang yoki belgi</strong> bilan ajralib turishi</li>
+              <li>Yuklanayotgan media uchun <strong>progress indikator</strong> ko'rsatish</li>
+            </ul>
+            <div class="info-box sky">
+              <strong>💡 CD/DVD AutoRun sozlash</strong>
+              Loyiha → Build → AutoRun → autorun.inf fayli avtomatik yaratiladi. Foydalanuvchi diskni solib qo'yganda ilova avtomatik ishga tushadi. USB uchun portabel EXE sifatida ham chiqarish mumkin.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb2">
+        <div class="card-title"><div class="ct-dot" style="background:#E64A19"></div>Amaliy topshiriq</div>
+        <ul class="step-list">
+          <li>AutoPlay Media Studio da <strong>6 sahifali interaktiv darslik</strong> loyihasini yarating (muqova + 4 mavzu + yakuniy)</li>
+          <li>Har sahifaga <strong>Keyingisi / Orqaga</strong> navigatsiya tugmalarini Actions bilan bog'lang</li>
+          <li>Kamida bitta sahifada <strong>shartli navigatsiya</strong> — test natijasiga qarab sahifalar (Variables)</li>
+          <li>Darslikka <strong>video yoki PDF</strong> fayl joylashtiring (Objects → Plugin)</li>
+          <li>Loyihani <strong>EXE yoki AutoRun CD</strong> sifatida build qiling va sinab ko'ring</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><div class="ct-dot" style="background:var(--sky)"></div>Video darslar</div>
+        <div class="vg">
+          <a class="vc" href="https://www.youtube.com/results?search_query=AutoPlay+Media+Studio+tutorial+uzbek" target="_blank" rel="noopener">
+            <div class="vt" style="background:linear-gradient(135deg,#E64A19,#BF360C)">
+              <div class="pb">▶</div><span class="yt-label">YouTube</span>
+            </div>
+            <div class="vc-info">
+              <div class="vc-title">AutoPlay Media Studio — asoslar</div>
+              <div class="vc-sub">Pages, Objects va Actions</div>
+            </div>
+          </a>
+          <a class="vc" href="https://www.youtube.com/results?search_query=AutoPlay+Media+Studio+interaktiv+darslik" target="_blank" rel="noopener">
+            <div class="vt" style="background:linear-gradient(135deg,#D84315,#8D1600)">
+              <div class="pb">▶</div><span class="yt-label">YouTube</span>
+            </div>
+            <div class="vc-info">
+              <div class="vc-title">Interaktiv darslik yaratish</div>
+              <div class="vc-sub">Navigatsiya va test integratsiyasi</div>
+            </div>
+          </a>
+          <a class="vc" href="https://www.youtube.com/results?search_query=AutoPlay+Media+Studio+CD+autorun+build" target="_blank" rel="noopener">
+            <div class="vt" style="background:linear-gradient(135deg,#4E342E,#3E2723)">
+              <div class="pb">▶</div><span class="yt-label">YouTube</span>
+            </div>
+            <div class="vc-info">
+              <div class="vc-title">AutoRun CD / USB EXE chiqarish</div>
+              <div class="vc-sub">Build va tarqatish</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="panel" id="p6">
+      <div class="lab-header">
+        <div class="lab-num-badge" style="background:linear-gradient(135deg,#1565C0,#0D47A1)">06</div>
+        <div class="lab-header-text">
+          <h2>Moodle LMS va MOOC platformalar</h2>
+          <div class="tag-row">
+            <span class="tag sky">🌐 Moodle · Coursera · edX</span>
+            <span class="tag teal">⏱ 4 soat</span>
+          </div>
+        </div>
+      </div>
+      <div class="two-col mb2">
+        <div class="card">
+          <div class="card-title"><div class="ct-dot"></div>Mashg'ulot maqsadlari</div>
+          <ul class="goal-list">
+            <li>Moodle LMS da kurs, faoliyatlar va baholash tizimini sozlash</li>
+            <li>SCORM, LTI va xAPI standartlarini tushuntira olish va qo'llash</li>
+            <li>Coursera, edX, Khan Academy, Udemy, Stepik platformalarini solishtirish</li>
+            <li>Moodle da 6 qadam asosida masofaviy kurs tuzish</li>
+            <li>Gradebook, Badges va Forums orqali o'quv jarayonini boshqarish</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title"><div class="ct-dot" style="background:#1565C0"></div>Qo'llaniladigan vositalar</div>
+          <div class="tools-grid">
+            <div class="tool-chip">🌐 Moodle LMS</div>
+            <div class="tool-chip">📦 SCORM</div>
+            <div class="tool-chip">🔗 LTI</div>
+            <div class="tool-chip">📊 xAPI (Tin Can)</div>
+            <div class="tool-chip">🎓 Coursera</div>
+            <div class="tool-chip">📚 edX</div>
+            <div class="tool-chip">🏆 Khan Academy</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb2">
+        <div class="card-title"><div class="ct-dot" style="background:var(--sky)"></div>Nazariy ma'lumotlar</div>
+
+        <div class="acc-item open">
+          <button class="acc-btn" onclick="ta(this)">
+            <span class="acc-icon">🌐</span>
+            Moodle LMS — asosiy komponentlar
+            <span class="acc-arrow">▾</span>
+          </button>
+          <div class="acc-body">
+            <p style="margin-bottom:12px">Moodle (Modular Object-Oriented Dynamic Learning Environment) — dunyo bo'yicha eng ko'p ishlatiladigan bepul ochiq kodli LMS (Learning Management System). 240+ mamlakatda, 213 mln+ foydalanuvchi.</p>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Komponent</th><th>Tavsifi</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Courses</strong></td><td>Kurs yaratish, kategoriyalash; yozilish usullari (ochiq, parolli, to'lovli)</td></tr>
+                  <tr><td><strong>Activities</strong></td><td>Quiz, Assignment, Forum, SCORM, Workshop, Glossary, Wiki, BigBlueButton</td></tr>
+                  <tr><td><strong>Gradebook</strong></td><td>Avtomatik baho hisoblash; og'irlik koeffitsientlari; eksport (Excel, CSV)</td></tr>
+                  <tr><td><strong>Badges</strong></td><td>Raqamli nishonlar — motivatsiya uchun; Open Badges standarti; sertifikat sifatida</td></tr>
+                  <tr><td><strong>Rollar</strong></td><td>Administrator, Teacher, Non-editing Teacher, Student, Guest — har biri alohida huquqlar</td></tr>
+                  <tr><td><strong>Reports</strong></td><td>Talabalar faoliyati, login jurnali, test statistikasi, kurs to'ldirilish hisoboti</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-btn" onclick="ta(this)">
+            <span class="acc-icon">🎓</span>
+            MOOC platformalar — taqqoslash
+            <span class="acc-arrow">▾</span>
+          </button>
+          <div class="acc-body">
+            <p style="margin-bottom:12px">MOOC (Massive Open Online Course) — internet orqali cheksiz miqdordagi talabalar uchun ochiq kurslar. O'qituvchilar o'z kurslarini bu platformalarda joylashtirishi mumkin.</p>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Platforma</th><th>Yo'nalish</th><th>Narx</th><th>Sertifikat</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Coursera</strong></td><td>Universitetlar bilan hamkorlik; IT, biznes, fanlami</td><td>Freemium / $39–79</td><td>Ha (pullik)</td></tr>
+                  <tr><td><strong>edX</strong></td><td>MIT, Harvard va b.; ochiq kurslar va MicroMasters</td><td>Freemium / $50–300</td><td>Ha (pullik)</td></tr>
+                  <tr><td><strong>Khan Academy</strong></td><td>Maktab va universitet darajasi; matematika, fan</td><td>Butunlay bepul</td><td>Yo'q</td></tr>
+                  <tr><td><strong>Udemy</strong></td><td>Amaliy ko'nikmalar; IT, dizayn, biznes</td><td>$10–200 (chegirma)</td><td>Ha</td></tr>
+                  <tr><td><strong>Stepik</strong></td><td>Dasturlash va matematik, rus/ingliz tili</td><td>Freemium</td><td>Ha</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-btn" onclick="ta(this)">
+            <span class="acc-icon">📦</span>
+            SCORM · LTI · xAPI — standartlar farqi
+            <span class="acc-arrow">▾</span>
+          </button>
+          <div class="acc-body">
+            <div class="info-box mb2">
+              <strong>📦 SCORM (1.2 va 2004)</strong>
+              Eng keng tarqalgan standart. Kontent ZIP arxivida LMS ga yuklanadi. Foydalanuvchi harakati, ballari va tugatish holati saqlanadi. Cheklov: faqat LMS ichida ishlaydi.
+            </div>
+            <div class="info-box teal mb2">
+              <strong>🔗 LTI (Learning Tools Interoperability)</strong>
+              Tashqi ilova (tool) ni LMS ichiga integratsiya qilish standarti. Masalan: Khan Academy, Google Docs, SimLab kabi vositalarni Moodle kursiga ulash. OAuth orqali autentifikatsiya.
+            </div>
+            <div class="info-box sky">
+              <strong>📊 xAPI / Tin Can API</strong>
+              SCORMning zamonaviy vorisi. «Men X ni Y vaqtda Z holda bajardim» formatidagi bayonotlar. LRS (Learning Record Store) da saqlanadi. Simulyatsiyalar, mobil ilovalar va offline faoliyatni ham qayd etadi.
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-btn" onclick="ta(this)">
+            <span class="acc-icon">🗂</span>
+            Moodle da masofaviy kurs tuzish — 6 qadam
+            <span class="acc-arrow">▾</span>
+          </button>
+          <div class="acc-body">
+            <ul class="step-list">
+              <li><strong>Kurs yaratish:</strong> Kategoriya tanlash, kurs nomi, tavsif, boshlanish sanasi, yozilish kaliti</li>
+              <li><strong>Tuzilma belgilash:</strong> Format — haftalik, mavzuli yoki ijtimoiy; mavzu bo'limlarini nomlash</li>
+              <li><strong>Kontent qo'shish:</strong> Resurslar — fayl, URL, sahifa, kitob; Faoliyatlar — Quiz, Forum, Assignment</li>
+              <li><strong>SCORM yuklash:</strong> SCORM paketi → Faoliyat qo'shish → SCORM/AICC; sozlamalar (urinishlar, o'tish mezoni)</li>
+              <li><strong>Baholash tizimi:</strong> Gradebook da og'irliklar belgilash; avtomatik sertifikat sozlash</li>
+              <li><strong>Talabalar yozilishi:</strong> O'z-o'zidan yozilish yoki qo'lda qo'shish; guruhlar va kogortalarga bo'lish</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb2">
+        <div class="card-title"><div class="ct-dot" style="background:#E64A19"></div>Amaliy topshiriq</div>
+        <ul class="step-list">
+          <li>Moodle test muhitida <strong>yangi kurs yarating</strong> va haftalar bo'yicha 3 ta mavzu qo'shing</li>
+          <li>04-mashg'ulotda tayyorlangan <strong>SCORM paketini</strong> kursga yuklang va talabalar uchun faollashtiring</li>
+          <li>Kamida bitta <strong>Forum</strong> va bitta <strong>Assignment</strong> (topshiriq) faoliyati qo'shing</li>
+          <li>Gradebook da ikki faoliyat uchun <strong>og'irlik koeffitsientlari</strong> belgilang (test 60%, topshiriq 40%)</li>
+          <li>O'z kurslaringizni <strong>Coursera yoki edX</strong> da topib, kurs tuzilmasini Moodle kurs bilan taqqoslang</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><div class="ct-dot" style="background:var(--sky)"></div>Video darslar</div>
+        <div class="vg">
+          <a class="vc" href="https://www.youtube.com/results?search_query=Moodle+LMS+kurs+yaratish+o%27zbek" target="_blank" rel="noopener">
+            <div class="vt" style="background:linear-gradient(135deg,#1565C0,#0D47A1)">
+              <div class="pb">▶</div><span class="yt-label">YouTube</span>
+            </div>
+            <div class="vc-info">
+              <div class="vc-title">Moodle — kurs yaratish va sozlash</div>
+              <div class="vc-sub">Boshlang'ich qo'llanma</div>
+            </div>
+          </a>
+          <a class="vc" href="https://www.youtube.com/results?search_query=Moodle+SCORM+kurs+yuklash+talabalar" target="_blank" rel="noopener">
+            <div class="vt" style="background:linear-gradient(135deg,#0277BD,#01579B)">
+              <div class="pb">▶</div><span class="yt-label">YouTube</span>
+            </div>
+            <div class="vc-info">
+              <div class="vc-title">Moodle Gradebook va baholash</div>
+              <div class="vc-sub">Avtomatik baho va sertifikat</div>
+            </div>
+          </a>
+          <a class="vc" href="https://www.youtube.com/results?search_query=MOOC+Coursera+edX+bepul+kurs" target="_blank" rel="noopener">
+            <div class="vt" style="background:linear-gradient(135deg,#283593,#1A237E)">
+              <div class="pb">▶</div><span class="yt-label">YouTube</span>
+            </div>
+            <div class="vc-info">
+              <div class="vc-title">MOOC platformalar taqqoslash</div>
+              <div class="vc-sub">Coursera, edX, Khan Academy</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="panel" id="p7">
+      <div class="lab-header">
+        <div class="lab-num-badge" style="background:linear-gradient(135deg,#2E7D32,#1B5E20)">07</div>
+        <div class="lab-header-text">
+          <h2>VR/AR va zamonaviy ta'lim texnologiyalari</h2>
+          <div class="tag-row">
+            <span class="tag teal">🥽 VR · AR · 360° video</span>
+            <span class="tag teal">⏱ 4 soat</span>
+          </div>
+        </div>
+      </div>
+      <div class="two-col mb2">
+        <div class="card">
+          <div class="card-title"><div class="ct-dot"></div>Mashg'ulot maqsadlari</div>
+          <ul class="goal-list">
+            <li>VR, AR va 360° video texnologiyalarini ta'limda qo'llash imkoniyatlarini baholash</li>
+            <li>Google Workspace for Education (Docs, Slides, Forms, Meet, Classroom) ni integratsiya qilish</li>
+            <li>Miro va Canva for Education da hamkorlikda ishlash muhitini yaratish</li>
+            <li>PDV ekspertizasining pedagogik, texnik va ergonomik mezonlarini qo'llash</li>
+            <li>Mualliflik guvohnomasi va intellektual mulk huquqlari asoslarini tushunish</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title"><div class="ct-dot" style="background:#2E7D32"></div>Qo'llaniladigan vositalar</div>
+          <div class="tools-grid">
+            <div class="tool-chip">🥽 Oculus Quest</div>
+            <div class="tool-chip">📱 AR (ARCore/ARKit)</div>
+            <div class="tool-chip">🌐 360° Video</div>
+            <div class="tool-chip">📁 Google Classroom</div>
+            <div class="tool-chip">🗂 Miro</div>
+            <div class="tool-chip">🎨 Canva for Education</div>
+            <div class="tool-chip">📜 PDV ekspertizasi</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb2">
+        <div class="card-title"><div class="ct-dot" style="background:var(--sky)"></div>Nazariy ma'lumotlar</div>
+
+        <div class="acc-item open">
+          <button class="acc-btn" onclick="ta(this)">
+            <span class="acc-icon">🥽</span>
+            VR, AR va 360° video — ta'limdagi qo'llanishi
+            <span class="acc-arrow">▾</span>
+          </button>
+          <div class="acc-body">
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Texnologiya</th><th>Ta'rif</th><th>Qurilma</th><th>Ta'limdagi misol</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>VR (Virtual Reality)</strong></td><td>To'liq sun'iy muhit; foydalanuvchi haqiqiy dunyodan uziladi</td><td>Oculus Quest, HTC Vive, Meta Quest 3</td><td>Virtual laboratoriya, tarix sayohati, anatomiya o'rganish</td></tr>
+                  <tr><td><strong>AR (Augmented Reality)</strong></td><td>Raqamli elementlar haqiqiy dunyo ustiga qo'shiladi</td><td>Smartfon, Microsoft HoloLens, ARCore/ARKit</td><td>3D molekulalar, geometrik shakllar, muzeyda eksponat ma'lumoti</td></tr>
+                  <tr><td><strong>360° Video</strong></td><td>Barcha tomonga kamera bilan olingan video; interaktiv emas lekin immersiv</td><td>YouTube 360, VR ko'zoynak, smartfon giroskopi</td><td>Shahar ekskursiyasi, tabiat ko'rinishlari, jarrohlik ko'rgazmasi</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="info-box sky" style="margin-top:12px">
+              <strong>🛠 Bepul AR vositalar</strong>
+              CoSpaces Edu (brauzerda 3D/VR muhit yaratish), Merge Cube (kub ustiga 3D model proektsiyalash), Google Expeditions (360° ekskursiyalar), Sketchfab (3D model kutubxonasi).
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-btn" onclick="ta(this)">
+            <span class="acc-icon">📁</span>
+            Google Workspace for Education — 6 asosiy vosita
+            <span class="acc-arrow">▾</span>
+          </button>
+          <div class="acc-body">
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Vosita</th><th>Ta'limdagi qo'llanishi</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Google Docs</strong></td><td>Hamkorlikda yozish; o'qituvchi izohlar qoldiradi; versiya tarixi</td></tr>
+                  <tr><td><strong>Google Slides</strong></td><td>Guruh taqdimotlari; bir vaqtda tahrirlash; Jamboard integratsiyasi</td></tr>
+                  <tr><td><strong>Google Sheets</strong></td><td>Ma'lumot to'plash, grafik chizish, AppScript avtomatlashtirish</td></tr>
+                  <tr><td><strong>Google Forms</strong></td><td>So'rovnoma, test, ro'yxatga olish; avtomatik Sheets ga export</td></tr>
+                  <tr><td><strong>Google Meet</strong></td><td>Masofaviy dars; ekran ulashish; breakout rooms; yozib olish</td></tr>
+                  <tr><td><strong>Google Classroom</strong></td><td>Topshiriq berish, baholash, fikr bildirish; Moodle ga muqobil</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="info-box teal" style="margin-top:12px">
+              <strong>🆓 Ta'lim muassasalari uchun bepul</strong>
+              Google Workspace for Education Fundamentals — maktab va universitetlar uchun to'liq bepul. .edu.uz domeni bilan ariza topshiriladi. 100 GB Drive, cheksiz Meet, Google Classroom kiradi.
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-btn" onclick="ta(this)">
+            <span class="acc-icon">🗂</span>
+            Miro va Canva for Education
+            <span class="acc-arrow">▾</span>
+          </button>
+          <div class="acc-body">
+            <div class="info-box mb2">
+              <strong>🗂 Miro — onlayn virtual doskа</strong>
+              Real-vaqtda hamkorlikda ishlash: storyboard chizish, brainstorming, retrospektiva, arxitektura eskizlari. Ta'lim uchun bepul tarif: 3 ta doskа, cheksiz a'zolar. Moodle, Microsoft Teams va Google Classroom bilan integratsiya.
+            </div>
+            <div class="info-box teal">
+              <strong>🎨 Canva for Education</strong>
+              1000+ ta'lim shablonlari: slaydlar, infografika, poster, sertifikat. Ta'lim muassasalari uchun Canva Pro bepul. AI image generation, Brand Kit, animatsiyalar. Canva Classroom — talabalar bilan topshiriqlar baham ko'rish.
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-btn" onclick="ta(this)">
+            <span class="acc-icon">📜</span>
+            PDV ekspertizasi va mualliflik huquqi
+            <span class="acc-arrow">▾</span>
+          </button>
+          <div class="acc-body">
+            <p style="margin-bottom:12px">PDV ni rasmiy ta'lim tizimiga kiritishdan oldin ekspertiza o'tkaziladi. Mezonlar 3 guruhga bo'linadi:</p>
+            <div class="tbl-wrap mb2">
+              <table>
+                <thead><tr><th>Guruh</th><th>Mezonlar</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Pedagogik</strong></td><td>O'quv dasturiga muvofiqligi; Bloom maqsadlariga mos kelishi; metodik to'g'riligi; mazmun aniqligi</td></tr>
+                  <tr><td><strong>Texnik</strong></td><td>Dasturiy barqarorlik; turli qurilmalarda ishlashi; o'rnatish qulayligi; xavfsizlik</td></tr>
+                  <tr><td><strong>Ergonomik</strong></td><td>Interfeys qulayligi; WCAG talablari; Miller qonuniga muvofiqligi; navigatsiya mantiqiyligi</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul class="step-list">
+              <li>Ekspertiza xulosasi → <strong>Vazirlik tavsiyanomasiga</strong> ariza topshirish</li>
+              <li>O'zbekiston Respublikasi <strong>Mualliflik huquqi</strong> to'g'risidagi qonun (2021) asosida ro'yxatdan o'tish</li>
+              <li>Intellektual mulk agentligiga <strong>depozit nusxasi</strong> topshirish</li>
+              <li><strong>Mualliflik guvohnomasi</strong> olish — ishlanmani himoya qilish</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb2">
+        <div class="card-title"><div class="ct-dot" style="background:#E64A19"></div>Amaliy topshiriq</div>
+        <ul class="step-list">
+          <li>CoSpaces Edu yoki Merge Cube yordamida <strong>bitta AR/VR ta'lim faoliyati</strong> loyihalang va taqdim eting</li>
+          <li>Google Classroom da <strong>sinf yarating</strong> va 2 ta topshiriq (bir matnli, bir testli) qo'shing</li>
+          <li>Miro da guruh bilan <strong>PDV storyboard</strong> tuzing (virtual doskada hamkorlikda)</li>
+          <li>Canva for Education da o'z kursiz uchun <strong>professional sertifikat shabloni</strong> yarating</li>
+          <li>O'zingizdagi birorta PDV uchun <strong>ekspertiza varaqasi</strong> to'ldiring (pedagogik + texnik + ergonomik)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><div class="ct-dot" style="background:var(--sky)"></div>Video darslar</div>
+        <div class="vg">
+          <a class="vc" href="https://www.youtube.com/results?search_query=VR+AR+ta%27limda+qo%27llash+360+daraja+video" target="_blank" rel="noopener">
+            <div class="vt" style="background:linear-gradient(135deg,#2E7D32,#1B5E20)">
+              <div class="pb">▶</div><span class="yt-label">YouTube</span>
+            </div>
+            <div class="vc-info">
+              <div class="vc-title">VR va AR — ta'limda qo'llash</div>
+              <div class="vc-sub">360° video va CoSpaces Edu</div>
+            </div>
+          </a>
+          <a class="vc" href="https://www.youtube.com/results?search_query=Google+Classroom+kurs+yaratish+o%27zbek" target="_blank" rel="noopener">
+            <div class="vt" style="background:linear-gradient(135deg,#1565C0,#0D47A1)">
+              <div class="pb">▶</div><span class="yt-label">YouTube</span>
+            </div>
+            <div class="vc-info">
+              <div class="vc-title">Google Classroom — to'liq qo'llanma</div>
+              <div class="vc-sub">Topshiriqlar va baholash</div>
+            </div>
+          </a>
+          <a class="vc" href="https://www.youtube.com/results?search_query=Canva+for+Education+sertifikat+infografika" target="_blank" rel="noopener">
+            <div class="vt" style="background:linear-gradient(135deg,#00695C,#004D40)">
+              <div class="pb">▶</div><span class="yt-label">YouTube</span>
+            </div>
+            <div class="vc-info">
+              <div class="vc-title">Canva for Education — asoslar</div>
+              <div class="vc-sub">Sertifikat va infografika yaratish</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+  </div><!-- /content -->
+
+  <footer>
+    <span>© 2026 Qo'qon Davlat Universiteti — Pedagogik Dasturiy Vositalar</span>
+    <span>X.I. Xanbabayev · F.X. Rasulova</span>
+  </footer>
+
+</div><!-- /main -->
+</div><!-- /layout -->
+
+<script>
+// ─── sidebar desktop toggle ───
+const sidebar   = document.getElementById('sidebar');
+const mainArea  = document.getElementById('mainArea');
+const dToggle   = document.getElementById('desktopToggle');
+
+dToggle.addEventListener('click',()=>{
+  sidebar.classList.toggle('collapsed');
+  mainArea.classList.toggle('expanded');
+  try{localStorage.setItem('sb','collapsed'===Array.from(sidebar.classList).join(' ').match(/collapsed/)?.['0']?'1':'0')}catch(e){}
+});
+try{if(localStorage.getItem('sb')==='1'){sidebar.classList.add('collapsed');mainArea.classList.add('expanded')}}catch(e){}
+
+// ─── sidebar mobile toggle ───
+const mobToggle = document.getElementById('mobToggle');
+const overlay   = document.getElementById('overlay');
+mobToggle.addEventListener('click',()=>{sidebar.classList.add('mob-open');overlay.classList.add('show')});
+function closeMobSidebar(){sidebar.classList.remove('mob-open');overlay.classList.remove('show')}
+
+// ─── panel switching ───
+const panelTitles = {
+  p0:'Kirish va mundarija',
+  p1:'01 — PDV loyihalash (ADDIE)',
+  p2:'02 — Ta'limiy video va ekran',
+  p3:'03 — Nazorat qiluvchi PDV',
+  p4:'04 — iSpring Suite',
+  p5:'05 — AutoPlay Media Studio',
+  p6:'06 — Moodle va MOOC',
+  p7:'07 — VR/AR va zamonaviy'
+};
+function showPanel(id, navEl){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  if(navEl) navEl.classList.add('active');
+  else{
+    document.querySelectorAll('.nav-link').forEach(l=>{
+      if(l.getAttribute('onclick')&&l.getAttribute('onclick').includes("'"+id+"'")) l.classList.add('active');
+    });
+  }
+  document.getElementById('topbarTitle').textContent = panelTitles[id]||'';
+  window.scrollTo({top:0,behavior:'smooth'});
+  closeMobSidebar();
+}
+
+// ─── accordion ───
+function ta(btn){btn.closest('.acc-item').classList.toggle('open')}
+
+// ─── theme toggle ───
+function toggleTheme(){
+  const r=document.documentElement;
+  const cur=r.getAttribute('data-theme');
+  const isDark=cur==='dark'||(cur===''&&matchMedia('(prefers-color-scheme:dark)').matches);
+  r.setAttribute('data-theme',isDark?'light':'dark');
+  try{localStorage.setItem('theme',isDark?'light':'dark')}catch(e){}
+}
+try{const t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}
+</script>
+</body>
+</html>
